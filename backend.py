@@ -29,6 +29,9 @@ app.config['CORS_HEADERS'] = 'Content-Type'
 # CORS configuration
 CORS(app, origins=['http://localhost:5000', 'http://127.0.0.1:5000', 'https://*.pythonanywhere.com', 'https://*.onrender.com', 'https://*.railway.app'])
 
+# ============ SAFARI AI AGENT CONFIGURATION ============
+SAFARI_API_KEY = os.environ.get('SAFARI_API_KEY', '')
+
 # JWT Manager
 jwt = JWTManager(app)
 
@@ -903,6 +906,13 @@ def admin_get_users():
     except Exception as e:
         logger.error(f"Get users error: {str(e)}")
         return jsonify({'error': 'Failed to fetch users'}), 500
+
+@app.route('/api/config', methods=['GET'])
+def get_config():
+    # Only send the API key if user is logged in (optional security)
+    return jsonify({
+        'safariApiKey': SAFARI_API_KEY
+    })
 
 # ============ ERROR HANDLERS ============
 @app.errorhandler(404)

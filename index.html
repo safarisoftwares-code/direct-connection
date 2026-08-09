@@ -170,6 +170,7 @@
 <div id="addUserModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('addUserModal')">&times;</span><h3>Add New User</h3><div class="form-group"><label>Phone Number</label><input type="tel" id="newUserPhone" placeholder="+254112168732"></div><div class="form-group"><label>Full Name</label><input type="text" id="newUserName"></div><div class="form-group"><label>User Type</label><select id="newUserType"><option>employer</option><option>worker</option><option>both</option></select></div><div class="form-group"><label>Password</label><div class="password-wrapper"><input type="password" id="newUserPassword"><button type="button" class="password-toggle" onclick="togglePassword('newUserPassword', this)"><i class="fas fa-eye"></i></button></div></div><div class="form-group"><label>Premium Status</label><select id="newUserPremium"><option value="0">Free User</option><option value="1">Premium User</option></select></div><button class="btn btn-success" onclick="addNewUser()">Add User</button></div></div>
 
 <div id="manualPremiumModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('manualPremiumModal')">&times;</span><h3>Activate Premium Manually</h3><div class="form-group"><label>User Phone Number</label><input type="tel" id="manualPremiumPhone" placeholder="+254112168732"></div><div class="form-group"><label>Duration</label><select id="manualPremiumDuration"><option value="1">1 Year</option><option value="2">2 Years</option><option value="5">5 Years</option></select></div><div class="form-group"><label>Payment Method</label><select id="manualPaymentMethod"><option>M-Pesa</option><option>Cash</option><option>Free/Complimentary</option></select></div><button class="btn btn-premium" onclick="activateManualPremium()">Activate Premium</button></div></div>
+
 <script>
 // ============ DATA STORAGE ============
 let currentUser = null;
@@ -1470,7 +1471,11 @@ console.log('%c📱 BOSS & WATU WA MKONO v2.0.0', 'font-size:12px;color:#2c3e50;
 console.log('%c🔐 Admin: Admin@2024Secure!', 'font-size:12px;color:#8e44ad;');
 console.log('%c💡 Tips: Ctrl+Shift+A = Admin Login | Ctrl+Shift+L = Login | Esc = Close Modal', 'font-size:12px;color:#666;');
 
-// ============ END OF FILE ============
+// ============ END OF JAVASCRIPT ============
 </script>
+
+<!-- Safari AI Agent Integration -->
+<script src="ai-integration.js"></script>
+
 </body>
 </html>

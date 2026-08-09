@@ -1,0 +1,85 @@
+{
+  "platform": {
+    "name": "BOSS & WATU WA MKONO",
+    "description": "Direct connection platform for employers and workers in Kenya"
+  },
+  "categories": [
+    "Construction", "Electrical", "Plumbing", "Chefs", "Cleaners",
+    "Security", "Drivers", "Farms", "Shops", "Sales",
+    "Care Givers", "House Keeping", "Baby Sitting", "Tailoring",
+    "Hardware", "Hotel attendants", "Property Maintenance",
+    "Delivery services", "Clerks", "Property Managers",
+    "Manufacturers", "Industries", "Tilling", "Others"
+  ],
+  "faqs": [
+    {
+      "question": "How do I register?",
+      "answer": "Click 'Sign In / Sign Up' in the top bar. Enter your full name, phone number (+254 format), password, and select your role (Employer, Worker, or Both). Click 'Sign Up'."
+    },
+    {
+      "question": "How do I login?",
+      "answer": "Click 'Sign In / Sign Up' in the top bar. Enter your phone number and password. Click 'Sign In'."
+    },
+    {
+      "question": "How do I post a job?",
+      "answer": "Login first. Click the 'Post a Job' tab. Fill in company name, job title, category, location, vacancies, payment, gender preference, and description. Click 'Post Job'."
+    },
+    {
+      "question": "How do I post my availability as a worker?",
+      "answer": "Login first. Click the 'Post Availability' tab. Fill in your name, gender, location, available from/to times, and additional info. Click 'Post Availability'."
+    },
+    {
+      "question": "What is the difference between Free and Premium?",
+      "answer": "Free: 3 posts/day, 10 job views, 10 worker contacts, 7-day listing validity. Premium ($1/year): Unlimited posts, unlimited views, unlimited contacts, 30-day listing validity, premium badge, priority support."
+    },
+    {
+      "question": "How do I upgrade to Premium?",
+      "answer": "Login first. Go to the 'Premium' tab. Click 'Request Premium ($1)'. Pay KES 150 ($1 USD) to M-Pesa: +254112168732. Enter your phone number and transaction code. Submit request. Admin will activate within 24 hours."
+    },
+    {
+      "question": "What is the admin password?",
+      "answer": "The admin password is set by the platform administrator. Contact admin at safarisoftwares@gmail.com for access."
+    },
+    {
+      "question": "How do I contact an employer or worker?",
+      "answer": "Browse job listings or worker profiles. Click the 'Contact' button on any listing. You must be logged in to contact others."
+    },
+    {
+      "question": "Why can't I see all listings?",
+      "answer": "Visitors can view 5 jobs and 5 workers per day. Free users can view 10. Premium users have unlimited access."
+    },
+    {
+      "question": "How long do listings stay active?",
+      "answer": "Free listings: 7 days. Premium listings: 30 days."
+    },
+    {
+      "question": "Can I post both jobs and availability?",
+      "answer": "Yes! Select 'Both' during registration to post both jobs and availability."
+    },
+    {
+      "question": "How do I report a suspicious listing?",
+      "answer": "Click the 🚩 Report icon on the listing. Select a reason and add details. Submit the report. Admin will review it."
+    },
+    {
+      "question": "Can I change my phone number?",
+      "answer": "Phone numbers cannot be changed after registration. Contact admin at safarisoftwares@gmail.com for assistance."
+    },
+    {
+      "question": "What should I do if I forgot my password?",
+      "answer": "Contact admin at safarisoftwares@gmail.com for password reset assistance."
+    },
+    {
+      "question": "Who developed this platform?",
+      "answer": "Safari Softwares developed this platform. Contact: safarisoftwares@gmail.com | +254112168732"
+    }
+  ],
+  "navigation": {
+    "jobs": "/#jobs-tab",
+    "workers": "/#workers-tab",
+    "post-job": "/#post-job-tab",
+    "post-worker": "/#post-worker-tab",
+    "premium": "/#premium-tab",
+    "updates": "/#updates-tab",
+    "admin": "/#admin-tab"
+  }
+}

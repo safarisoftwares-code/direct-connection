@@ -1,0 +1,22 @@
+# Environment variables (contains passwords)
+.env
+
+# Database
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE files
+.vscode/
+.idea/
+
+# User guides with passwords (if they contain sensitive info)
+user-guide-pdf.pdf
+user-guide.html
+project-assessment.html
+
+# OS files
+.DS_Store
+Thumbs.db
