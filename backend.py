@@ -46,7 +46,10 @@ limiter = Limiter(
 # ============ ADMIN CREDENTIALS ============
 # IMPORTANT: Change this password before deployment!
 ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD_HASH = generate_password_hash(os.environ.get('ADMIN_PASSWORD', 'Admin@2024Secure!'))
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
+if not ADMIN_PASSWORD:
+    raise ValueError("ADMIN_PASSWORD environment variable is not set!")
+ADMIN_PASSWORD_HASH = generate_password_hash(ADMIN_PASSWORD)
 
 # ============ DATABASE SETUP (SQLite - For local/testing) ============
 def init_database():
