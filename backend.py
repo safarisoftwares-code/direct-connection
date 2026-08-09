@@ -10,24 +10,42 @@ from datetime import datetime, timedelta
 import os
 import uuid
 from contextlib import contextmanager
+import logging
+
+# Setup logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 
-# Security configuration
-app.config['SECRET_KEY'] = 'your-super-secret-key-change-this-in-production-2024'
-app.config['JWT_SECRET_KEY'] = 'jwt-secret-key-change-this-2024'
+# ============ PRODUCTION SECURITY CONFIGURATION ============
+# Use environment variables in production
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'your-super-secret-key-change-this-in-production-2024')
+app.config['JWT_SECRET_KEY'] = os.environ.get('JWT_SECRET_KEY', 'jwt-secret-key-change-this-2024')
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(days=7)
+app.config['JWT_REFRESH_TOKEN_EXPIRES'] = timedelta(days=30)
 app.config['CORS_HEADERS'] = 'Content-Type'
 
-CORS(app, origins=['http://localhost:5000', 'http://127.0.0.1:5000', '*'])
+# CORS configuration
+CORS(app, origins=['http://localhost:5000', 'http://127.0.0.1:5000', 'https://*.pythonanywhere.com', 'https://*.onrender.com', 'https://*.railway.app'])
+
+# JWT Manager
 jwt = JWTManager(app)
-limiter = Limiter(get_remote_address, app=app, default_limits=["200 per day", "50 per hour"])
 
-# Admin credentials (CHANGE THESE!)
+# Rate Limiter - Use Redis in production
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    storage_uri=os.environ.get('REDIS_URL', 'memory://'),
+    default_limits=["200 per day", "50 per hour"]
+)
+
+# ============ ADMIN CREDENTIALS ============
+# IMPORTANT: Change this password before deployment!
 ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD_HASH = generate_password_hash("Admin@2024Secure!")
+ADMIN_PASSWORD_HASH = generate_password_hash(os.environ.get('ADMIN_PASSWORD', 'Admin@2024Secure!'))
 
-# ============ DATABASE SETUP (SQLite - No MongoDB needed!) ============
+# ============ DATABASE SETUP (SQLite - For local/testing) ============
 def init_database():
     conn = sqlite3.connect('boss_platform.db')
     cursor = conn.cursor()
@@ -46,6 +64,7 @@ def init_database():
             worker_contacts INTEGER DEFAULT 0,
             posts_today INTEGER DEFAULT 0,
             last_post_date TEXT,
+            last_login TEXT,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     ''')
@@ -66,6 +85,9 @@ def init_database():
             posted_by TEXT NOT NULL,
             is_paused INTEGER DEFAULT 0,
             is_reported INTEGER DEFAULT 0,
+            report_reason TEXT,
+            report_details TEXT,
+            report_date TEXT,
             valid_until TEXT NOT NULL,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (posted_by) REFERENCES users(id)
@@ -86,6 +108,9 @@ def init_database():
             posted_by TEXT NOT NULL,
             is_paused INTEGER DEFAULT 0,
             is_reported INTEGER DEFAULT 0,
+            report_reason TEXT,
+            report_details TEXT,
+            report_date TEXT,
             valid_until TEXT NOT NULL,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (posted_by) REFERENCES users(id)
@@ -114,7 +139,9 @@ def init_database():
             start_date TEXT NOT NULL,
             expiry_date TEXT NOT NULL,
             payment_method TEXT,
+            amount REAL DEFAULT 1.0,
             status TEXT DEFAULT 'active',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(id)
         )
     ''')
@@ -130,9 +157,19 @@ def init_database():
         )
     ''')
     
+    # Updates table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS updates (
+            id TEXT PRIMARY KEY,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    
     conn.commit()
     conn.close()
-    print("✅ Database initialized successfully!")
+    logger.info("✅ Database initialized successfully!")
 
 @contextmanager
 def get_db():
@@ -141,6 +178,9 @@ def get_db():
     try:
         yield conn
         conn.commit()
+    except Exception as e:
+        conn.rollback()
+        raise e
     finally:
         conn.close()
 
@@ -152,12 +192,21 @@ def validate_phone(phone):
 def sanitize_input(text):
     if not text:
         return text
-    # Remove dangerous characters
     import html
     return html.escape(text.strip())
 
 def generate_id():
     return str(uuid.uuid4())[:8]
+
+def is_premium_user(phone):
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT expiry_date FROM premium_subscriptions WHERE phone = ? AND status = "active" ORDER BY expiry_date DESC LIMIT 1', (phone,))
+        result = cursor.fetchone()
+        if result:
+            expiry_date = datetime.fromisoformat(result['expiry_date'])
+            return expiry_date > datetime.now()
+    return False
 
 # ============ API ROUTES ============
 
@@ -167,7 +216,11 @@ def serve_frontend():
 
 @app.route('/api/health', methods=['GET'])
 def health_check():
-    return jsonify({'status': 'healthy', 'timestamp': datetime.now().isoformat()}), 200
+    return jsonify({
+        'status': 'healthy',
+        'timestamp': datetime.now().isoformat(),
+        'version': '1.0.0'
+    }), 200
 
 # ============ AUTH ROUTES ============
 @app.route('/api/auth/register', methods=['POST'])
@@ -202,9 +255,9 @@ def register():
             password_hash = generate_password_hash(password)
             
             cursor.execute('''
-                INSERT INTO users (id, phone, name, password_hash, user_type, created_at)
-                VALUES (?, ?, ?, ?, ?, ?)
-            ''', (user_id, phone, name, password_hash, user_type, datetime.now().isoformat()))
+                INSERT INTO users (id, phone, name, password_hash, user_type, created_at, last_login)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            ''', (user_id, phone, name, password_hash, user_type, datetime.now().isoformat(), datetime.now().isoformat()))
             
             # Create token
             access_token = create_access_token(identity=user_id)
@@ -222,7 +275,8 @@ def register():
             }), 201
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Registration error: {str(e)}")
+        return jsonify({'error': 'Registration failed. Please try again.'}), 500
 
 @app.route('/api/auth/login', methods=['POST'])
 @limiter.limit("10 per hour")
@@ -247,6 +301,9 @@ def login():
             cursor.execute('UPDATE users SET last_login = ? WHERE id = ?', 
                           (datetime.now().isoformat(), user['id']))
             
+            # Check premium status
+            is_premium = is_premium_user(user['phone'])
+            
             # Create token
             access_token = create_access_token(identity=user['id'])
             
@@ -258,12 +315,15 @@ def login():
                     'phone': user['phone'],
                     'name': user['name'],
                     'user_type': user['user_type'],
-                    'is_premium': bool(user['is_premium'])
+                    'is_premium': is_premium,
+                    'job_views': user['job_views'] or 0,
+                    'worker_contacts': user['worker_contacts'] or 0
                 }
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Login error: {str(e)}")
+        return jsonify({'error': 'Login failed. Please try again.'}), 500
 
 @app.route('/api/auth/admin/login', methods=['POST'])
 @limiter.limit("5 per hour")
@@ -276,16 +336,48 @@ def admin_login():
         if username == ADMIN_USERNAME and check_password_hash(ADMIN_PASSWORD_HASH, password):
             return jsonify({
                 'success': True,
-                'admin_token': 'admin-secret-token-2024'
+                'admin_token': os.environ.get('ADMIN_TOKEN', 'admin-secret-token-2024')
             }), 200
         
         return jsonify({'error': 'Invalid admin credentials'}), 401
         
     except Exception as e:
+        logger.error(f"Admin login error: {str(e)}")
+        return jsonify({'error': 'Login failed'}), 500
+
+@app.route('/api/auth/me', methods=['GET'])
+@jwt_required()
+def get_current_user():
+    try:
+        user_id = get_jwt_identity()
+        with get_db() as conn:
+            cursor = conn.cursor()
+            cursor.execute('SELECT id, phone, name, user_type, is_premium, job_views, worker_contacts FROM users WHERE id = ?', (user_id,))
+            user = cursor.fetchone()
+            
+            if not user:
+                return jsonify({'error': 'User not found'}), 404
+            
+            is_premium = is_premium_user(user['phone'])
+            
+            return jsonify({
+                'user': {
+                    'id': user['id'],
+                    'phone': user['phone'],
+                    'name': user['name'],
+                    'user_type': user['user_type'],
+                    'is_premium': is_premium,
+                    'job_views': user['job_views'] or 0,
+                    'worker_contacts': user['worker_contacts'] or 0
+                }
+            }), 200
+            
+    except Exception as e:
         return jsonify({'error': str(e)}), 500
 
 # ============ JOB ROUTES ============
 @app.route('/api/jobs', methods=['GET'])
+@limiter.limit("200 per day")
 def get_jobs():
     try:
         category = request.args.get('category', 'All')
@@ -353,10 +445,12 @@ def get_jobs():
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Get jobs error: {str(e)}")
+        return jsonify({'error': 'Failed to fetch jobs'}), 500
 
 @app.route('/api/jobs', methods=['POST'])
 @jwt_required()
+@limiter.limit("10 per day")
 def post_job():
     try:
         user_id = get_jwt_identity()
@@ -372,18 +466,21 @@ def post_job():
             if not user:
                 return jsonify({'error': 'User not found'}), 404
             
-            # Check daily post limit
+            # Check premium status
+            is_premium = is_premium_user(user['phone'])
+            
+            # Check daily post limit for free users
             today = datetime.now().date().isoformat()
-            if not user['is_premium']:
+            if not is_premium:
                 if user['last_post_date'] == today and user['posts_today'] >= 3:
-                    return jsonify({'error': 'Daily post limit reached. Upgrade to premium!'}), 429
+                    return jsonify({'error': 'Daily post limit reached (3/day). Upgrade to premium!'}), 429
                 
                 posts_today = user['posts_today'] + 1 if user['last_post_date'] == today else 1
                 cursor.execute('UPDATE users SET posts_today = ?, last_post_date = ? WHERE id = ?',
                               (posts_today, today, user_id))
             
             # Calculate validity
-            validity_days = 30 if user['is_premium'] else 7
+            validity_days = 30 if is_premium else 7
             valid_until = (datetime.now() + timedelta(days=validity_days)).isoformat()
             
             # Create job
@@ -412,10 +509,12 @@ def post_job():
             }), 201
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Post job error: {str(e)}")
+        return jsonify({'error': 'Failed to post job'}), 500
 
 @app.route('/api/jobs/<job_id>/contact', methods=['POST'])
 @jwt_required()
+@limiter.limit("50 per day")
 def contact_job(job_id):
     try:
         user_id = get_jwt_identity()
@@ -427,10 +526,14 @@ def contact_job(job_id):
             cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))
             user = cursor.fetchone()
             
+            if not user:
+                return jsonify({'error': 'User not found'}), 404
+            
             # Check contact limit for free users
-            if not user['is_premium']:
+            is_premium = is_premium_user(user['phone'])
+            if not is_premium:
                 if user['worker_contacts'] >= 10:
-                    return jsonify({'error': 'Contact limit reached. Upgrade to premium!'}), 429
+                    return jsonify({'error': 'Contact limit reached (10). Upgrade to premium!'}), 429
                 
                 cursor.execute('UPDATE users SET worker_contacts = ? WHERE id = ?',
                               (user['worker_contacts'] + 1, user_id))
@@ -456,10 +559,55 @@ def contact_job(job_id):
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Contact job error: {str(e)}")
+        return jsonify({'error': 'Failed to get contact info'}), 500
+
+@app.route('/api/jobs/<job_id>/report', methods=['POST'])
+@jwt_required()
+def report_job(job_id):
+    try:
+        user_id = get_jwt_identity()
+        data = request.get_json()
+        reason = data.get('reason')
+        details = data.get('details')
+        
+        if not reason:
+            return jsonify({'error': 'Reason is required'}), 400
+        
+        with get_db() as conn:
+            cursor = conn.cursor()
+            
+            # Check if job exists
+            cursor.execute('SELECT * FROM jobs WHERE id = ?', (job_id,))
+            job = cursor.fetchone()
+            if not job:
+                return jsonify({'error': 'Job not found'}), 404
+            
+            # Mark job as reported
+            cursor.execute('''
+                UPDATE jobs SET is_reported = 1, report_reason = ?, report_details = ?, report_date = ?
+                WHERE id = ?
+            ''', (reason, details, datetime.now().isoformat(), job_id))
+            
+            # Add to reports table
+            report_id = generate_id()
+            cursor.execute('''
+                INSERT INTO reports (id, reported_id, reported_type, reported_by, reason, details, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            ''', (report_id, job_id, 'job', user_id, reason, details, datetime.now().isoformat()))
+            
+            return jsonify({
+                'success': True,
+                'message': 'Job reported successfully'
+            }), 200
+            
+    except Exception as e:
+        logger.error(f"Report job error: {str(e)}")
+        return jsonify({'error': 'Failed to report job'}), 500
 
 # ============ WORKER ROUTES ============
 @app.route('/api/workers', methods=['GET'])
+@limiter.limit("200 per day")
 def get_workers():
     try:
         page = int(request.args.get('page', 1))
@@ -508,10 +656,12 @@ def get_workers():
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Get workers error: {str(e)}")
+        return jsonify({'error': 'Failed to fetch workers'}), 500
 
 @app.route('/api/workers', methods=['POST'])
 @jwt_required()
+@limiter.limit("10 per day")
 def post_worker():
     try:
         user_id = get_jwt_identity()
@@ -527,18 +677,21 @@ def post_worker():
             if not user:
                 return jsonify({'error': 'User not found'}), 404
             
-            # Check daily post limit
+            # Check premium status
+            is_premium = is_premium_user(user['phone'])
+            
+            # Check daily post limit for free users
             today = datetime.now().date().isoformat()
-            if not user['is_premium']:
+            if not is_premium:
                 if user['last_post_date'] == today and user['posts_today'] >= 3:
-                    return jsonify({'error': 'Daily post limit reached. Upgrade to premium!'}), 429
+                    return jsonify({'error': 'Daily post limit reached (3/day). Upgrade to premium!'}), 429
                 
                 posts_today = user['posts_today'] + 1 if user['last_post_date'] == today else 1
                 cursor.execute('UPDATE users SET posts_today = ?, last_post_date = ? WHERE id = ?',
                               (posts_today, today, user_id))
             
             # Calculate validity
-            validity_days = 30 if user['is_premium'] else 7
+            validity_days = 30 if is_premium else 7
             valid_until = (datetime.now() + timedelta(days=validity_days)).isoformat()
             
             # Create worker
@@ -565,10 +718,12 @@ def post_worker():
             }), 201
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Post worker error: {str(e)}")
+        return jsonify({'error': 'Failed to post availability'}), 500
 
 @app.route('/api/workers/<worker_id>/contact', methods=['POST'])
 @jwt_required()
+@limiter.limit("50 per day")
 def contact_worker(worker_id):
     try:
         user_id = get_jwt_identity()
@@ -580,10 +735,14 @@ def contact_worker(worker_id):
             cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))
             user = cursor.fetchone()
             
+            if not user:
+                return jsonify({'error': 'User not found'}), 404
+            
             # Check contact limit for free users
-            if not user['is_premium']:
+            is_premium = is_premium_user(user['phone'])
+            if not is_premium:
                 if user['worker_contacts'] >= 10:
-                    return jsonify({'error': 'Contact limit reached. Upgrade to premium!'}), 429
+                    return jsonify({'error': 'Contact limit reached (10). Upgrade to premium!'}), 429
                 
                 cursor.execute('UPDATE users SET worker_contacts = ? WHERE id = ?',
                               (user['worker_contacts'] + 1, user_id))
@@ -595,6 +754,12 @@ def contact_worker(worker_id):
             if not worker:
                 return jsonify({'error': 'Worker not found'}), 404
             
+            # Log contact
+            cursor.execute('''
+                INSERT INTO contact_logs (id, user_id, worker_id, contacted_at)
+                VALUES (?, ?, ?, ?)
+            ''', (generate_id(), user_id, worker_id, datetime.now().isoformat()))
+            
             return jsonify({
                 'success': True,
                 'contact_phone': worker['phone'],
@@ -603,48 +768,63 @@ def contact_worker(worker_id):
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Contact worker error: {str(e)}")
+        return jsonify({'error': 'Failed to get contact info'}), 500
 
 # ============ PREMIUM ROUTES ============
 @app.route('/api/premium/activate', methods=['POST'])
+@jwt_required()
 def activate_premium():
     try:
+        user_id = get_jwt_identity()
         data = request.get_json()
         phone = data.get('phone')
         
+        if not phone:
+            return jsonify({'error': 'Phone number required'}), 400
+        
         with get_db() as conn:
             cursor = conn.cursor()
-            cursor.execute('SELECT * FROM users WHERE phone = ?', (phone,))
+            
+            # Get user
+            cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))
             user = cursor.fetchone()
             
-            if not user:
+            if not user or user['phone'] != phone:
                 return jsonify({'error': 'User not found'}), 404
+            
+            # Check if already premium
+            if is_premium_user(phone):
+                return jsonify({'error': 'Already a premium member'}), 400
             
             # Activate premium for 1 year
             expiry = (datetime.now() + timedelta(days=365)).isoformat()
             cursor.execute('UPDATE users SET is_premium = 1, premium_expiry = ? WHERE id = ?',
-                          (expiry, user['id']))
+                          (expiry, user_id))
             
             # Record subscription
+            sub_id = generate_id()
             cursor.execute('''
-                INSERT INTO premium_subscriptions (id, user_id, phone, start_date, expiry_date, payment_method)
-                VALUES (?, ?, ?, ?, ?, ?)
-            ''', (generate_id(), user['id'], phone, datetime.now().isoformat(), expiry, 'mpesa'))
+                INSERT INTO premium_subscriptions (id, user_id, phone, start_date, expiry_date, payment_method, amount)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            ''', (sub_id, user_id, phone, datetime.now().isoformat(), expiry, 'mpesa', 1.0))
             
             return jsonify({
                 'success': True,
-                'message': 'Premium activated! You now have unlimited access for 1 year.'
+                'message': 'Premium activated! Unlimited access for 1 year.',
+                'expiry': expiry
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Activate premium error: {str(e)}")
+        return jsonify({'error': 'Failed to activate premium'}), 500
 
 # ============ ADMIN ROUTES ============
 @app.route('/api/admin/stats', methods=['GET'])
 def admin_stats():
     admin_token = request.headers.get('X-Admin-Token')
-    if admin_token != 'admin-secret-token-2024':
-        return jsonify({'error': 'Admin access required'}), 403
+    if admin_token != os.environ.get('ADMIN_TOKEN', 'admin-secret-token-2024'):
+        return jsonify({'error': 'Unauthorized'}), 403
     
     try:
         with get_db() as conn:
@@ -662,29 +842,96 @@ def admin_stats():
             cursor.execute('SELECT COUNT(*) as count FROM workers')
             total_workers = cursor.fetchone()['count']
             
+            cursor.execute('SELECT COUNT(*) as count FROM jobs WHERE is_reported = 1')
+            reported_jobs = cursor.fetchone()['count']
+            
+            cursor.execute('SELECT COUNT(*) as count FROM workers WHERE is_reported = 1')
+            reported_workers = cursor.fetchone()['count']
+            
+            # Premium revenue
+            cursor.execute('SELECT SUM(amount) as total FROM premium_subscriptions')
+            revenue_result = cursor.fetchone()
+            revenue = revenue_result['total'] if revenue_result and revenue_result['total'] else 0
+            
             return jsonify({
                 'stats': {
                     'total_users': total_users,
                     'premium_users': premium_users,
                     'free_users': total_users - premium_users,
                     'total_jobs': total_jobs,
-                    'total_workers': total_workers
+                    'total_workers': total_workers,
+                    'reported_jobs': reported_jobs,
+                    'reported_workers': reported_workers,
+                    'revenue': revenue
                 }
             }), 200
             
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.error(f"Admin stats error: {str(e)}")
+        return jsonify({'error': 'Failed to fetch stats'}), 500
 
-# Initialize database on startup
+@app.route('/api/admin/users', methods=['GET'])
+def admin_get_users():
+    admin_token = request.headers.get('X-Admin-Token')
+    if admin_token != os.environ.get('ADMIN_TOKEN', 'admin-secret-token-2024'):
+        return jsonify({'error': 'Unauthorized'}), 403
+    
+    try:
+        with get_db() as conn:
+            cursor = conn.cursor()
+            cursor.execute('SELECT id, phone, name, user_type, is_premium, job_views, worker_contacts, created_at FROM users ORDER BY created_at DESC')
+            users = cursor.fetchall()
+            
+            users_list = []
+            for user in users:
+                users_list.append({
+                    'id': user['id'],
+                    'phone': user['phone'],
+                    'name': user['name'],
+                    'user_type': user['user_type'],
+                    'is_premium': bool(user['is_premium']),
+                    'job_views': user['job_views'] or 0,
+                    'worker_contacts': user['worker_contacts'] or 0,
+                    'created_at': user['created_at']
+                })
+            
+            return jsonify({
+                'success': True,
+                'users': users_list
+            }), 200
+            
+    except Exception as e:
+        logger.error(f"Get users error: {str(e)}")
+        return jsonify({'error': 'Failed to fetch users'}), 500
+
+# ============ ERROR HANDLERS ============
+@app.errorhandler(404)
+def not_found(e):
+    return jsonify({'error': 'Resource not found'}), 404
+
+@app.errorhandler(500)
+def server_error(e):
+    logger.error(f"Server error: {str(e)}")
+    return jsonify({'error': 'Internal server error'}), 500
+
+@app.errorhandler(429)
+def ratelimit_error(e):
+    return jsonify({'error': 'Too many requests. Please try again later.'}), 429
+
+# ============ INITIALIZE AND RUN ============
 init_database()
 
 if __name__ == '__main__':
+    debug_mode = os.environ.get('FLASK_ENV', 'development') == 'development'
+    port = int(os.environ.get('PORT', 5000))
+    
     print("\n" + "="*50)
     print("🚀 BOSS & WATU WA MKONO PLATFORM")
     print("="*50)
     print("✅ Server starting...")
-    print("📍 URL: http://localhost:5000")
-    print("🔐 Admin: admin / Admin@2024Secure!")
+    print(f"📍 URL: http://localhost:{port}")
+    print("🔐 Admin: admin / [Password set in environment]")
+    print("⚠️  For production, set FLASK_ENV=production")
     print("="*50 + "\n")
     
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)

@@ -6,1720 +6,1471 @@
     <title>BOSS & WATU WA MKONO - Connect Employers with Workers</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --success-color: #27ae60;
-            --warning-color: #f39c12;
-            --info-color: #17a2b8;
-            --admin-color: #8e44ad;
-            --premium-color: #f1c40f;
-            --report-color: #9b59b6;
-            --free-color: #3498db;
-            --visitor-color: #9b59b6;
-        }
-        
-        body {
-            background-color: #f8f9fa;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        /* Top Actions Bar */
-        .top-actions-bar {
-            background-color: #1a2530;
-            padding: 8px 0;
-            font-size: 0.85rem;
-        }
-        
-        .top-actions-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .platform-tagline {
-            color: #ecf0f1;
-            font-weight: 600;
-            cursor: pointer;
-            position: relative;
-        }
-        
-        .dropdown-container {
-            position: relative;
-            display: inline-block;
-        }
-        
-        .dropdown-arrow {
-            font-size: 0.7em;
-            margin-left: 5px;
-            transition: transform 0.3s;
-        }
-        
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #1a2530;
-            min-width: 220px;
-            max-height: 400px;
-            overflow-y: auto;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 1000;
-            border-radius: 4px;
-            top: 100%;
-            left: 0;
-            border: 1px solid #2c3e50;
-        }
-        
-        .dropdown-container:hover .dropdown-content {
-            display: block;
-        }
-        
-        .dropdown-content a {
-            color: white;
-            padding: 10px 15px;
-            text-decoration: none;
-            display: block;
-            font-size: 0.85rem;
-            border-bottom: 1px solid #2c3e50;
-            cursor: pointer;
-        }
-        
-        .dropdown-content a:hover {
-            background-color: #2c3e50;
-            color: var(--secondary-color);
-        }
-        
-        .quick-actions {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .quick-action-link {
-            color: white;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-        
-        .quick-action-link:hover {
-            color: var(--secondary-color);
-        }
-        
-        /* Header */
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .logo h1 {
-            font-size: 1.6rem;
-        }
-        
-        .logo span {
-            color: var(--secondary-color);
-        }
-        
-        .logo-icon {
-            font-size: 2rem;
-            color: var(--secondary-color);
-        }
-        
-        .logo-subtitle {
-            font-size: 0.8rem;
-            color: #bdc3c7;
-        }
-        
-        .main-nav ul {
-            display: flex;
-            list-style: none;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        
-        .main-nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            padding: 8px 12px;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-        
-        .main-nav a:hover, .main-nav a.active {
-            background-color: var(--secondary-color);
-        }
-        
-        .header-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        
-        .header-btn {
-            background-color: var(--secondary-color);
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .admin-btn {
-            background-color: var(--admin-color);
-        }
-        
-        .premium-btn-header {
-            background-color: var(--premium-color);
-            color: var(--primary-color);
-        }
-        
-        .login-header-btn {
-            background-color: var(--success-color);
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 3.5rem 0;
-            text-align: center;
-        }
-        
-        .hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-primary { background-color: var(--secondary-color); color: white; }
-        .btn-primary:hover { background-color: #2980b9; transform: translateY(-3px); }
-        .btn-employer { background-color: var(--warning-color); color: white; }
-        .btn-worker { background-color: var(--info-color); color: white; }
-        .btn-admin { background-color: var(--admin-color); color: white; }
-        .btn-premium { background-color: var(--premium-color); color: var(--primary-color); }
-        .btn-danger { background-color: var(--accent-color); color: white; }
-        .btn-report { background-color: var(--report-color); color: white; }
-        
-        /* Visitor Welcome Banner */
-        .visitor-welcome, .visitor-limit-warning {
-            background-color: #e8f4fc;
-            padding: 0.8rem 0;
-            display: none;
-        }
-        
-        .visitor-welcome.show, .visitor-limit-warning.show {
-            display: block;
-        }
-        
-        .visitor-welcome .container, .visitor-limit-warning .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        
-        /* User Status Indicator */
-        .user-status-indicator {
-            background-color: #f8f9fa;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            border: 1px solid #dee2e6;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .premium-badge, .free-badge, .visitor-badge {
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .premium-badge { background-color: var(--premium-color); color: var(--primary-color); }
-        .free-badge { background-color: var(--free-color); color: white; }
-        .visitor-badge { background-color: var(--visitor-color); color: white; }
-        
-        .remaining-count {
-            background-color: var(--secondary-color);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-        }
-        
-        /* Tabs */
-        .view-tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid #ddd;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-        
-        .tab-btn {
-            padding: 12px 25px;
-            background: none;
-            border: none;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #666;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-        
-        .tab-btn.active {
-            color: var(--secondary-color);
-            border-bottom: 3px solid var(--secondary-color);
-        }
-        
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-        
-        .tab-content.active {
-            display: block;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Listings */
-        .job-listings, .worker-listings {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 25px;
-            margin-bottom: 3rem;
-        }
-        
-        .job-card, .worker-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-        
-        .job-card:hover, .worker-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .job-header, .worker-header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 1.2rem;
-        }
-        
-        .vacancy-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background-color: var(--secondary-color);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-        }
-        
-        .job-body, .worker-body {
-            padding: 1.5rem;
-        }
-        
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed #eee;
-        }
-        
-        .detail-label {
-            font-weight: 600;
-            color: #555;
-        }
-        
-        .job-footer, .worker-footer {
-            background-color: #f8f9fa;
-            padding: 1.2rem;
-            border-top: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .contact-btn {
-            background-color: var(--secondary-color);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        
-        /* Forms */
-        .post-form, .registration-panel {
-            background-color: white;
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            max-width: 800px;
-            margin: 0 auto 3rem;
-        }
-        
-        .form-row {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-        
-        .form-group {
-            flex: 1;
-            margin-bottom: 1rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-        
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
-        
-        .submit-btn {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--success-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        
-        /* Premium Plans */
-        .premium-plans {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-        
-        .plan-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-        }
-        
-        .plan-card.premium {
-            border: 2px solid var(--premium-color);
-            position: relative;
-        }
-        
-        .plan-card.premium::before {
-            content: 'RECOMMENDED';
-            position: absolute;
-            top: 15px;
-            right: -30px;
-            background-color: var(--premium-color);
-            color: var(--primary-color);
-            padding: 5px 30px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            transform: rotate(45deg);
-        }
-        
-        .plan-price {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 1rem 0;
-        }
-        
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .modal-content {
-            background-color: white;
-            width: 90%;
-            max-width: 600px;
-            border-radius: 10px;
-            padding: 2rem;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        
-        .close-modal {
-            float: right;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        /* Admin Controls */
-        .admin-controls {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .admin-mode-indicator {
-            background-color: var(--admin-color);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-weight: 600;
-        }
-        
-        .admin-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        
-        .stat-box {
-            background-color: white;
-            padding: 1rem;
-            text-align: center;
-            border-radius: 10px;
-        }
-        
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-        
-        /* Legal Pages */
-        .legal-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin: 2rem 0;
-            line-height: 1.8;
-        }
-        
-        .legal-content h3 {
-            color: var(--primary-color);
-            margin-top: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .legal-content h4 {
-            color: var(--secondary-color);
-            margin-top: 1rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 3rem 0 1.5rem;
-            margin-top: 3rem;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-content a {
-            color: #ddd;
-            text-decoration: none;
-        }
-        
-        .footer-content a:hover {
-            color: var(--secondary-color);
-        }
-        
-        .copyright {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid #444;
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h2 { font-size: 1.8rem; }
-            .job-listings, .worker-listings { grid-template-columns: 1fr; }
-            .form-row { flex-direction: column; }
-            .top-actions-content { flex-direction: column; text-align: center; }
-        }
-        
-        .status-logout-btn {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 4px 12px;
-            border-radius: 15px;
-            cursor: pointer;
-        }
-        
-        .developer-credit {
-            font-size: 0.85rem;
-            margin-top: 10px;
-            color: #aaa;
-        }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+        :root{--primary:#2c3e50;--secondary:#3498db;--accent:#e74c3c;--success:#27ae60;--warning:#f39c12;--admin:#8e44ad;--premium:#f1c40f;--free:#3498db;--visitor:#9b59b6}
+        body{background:#f8f9fa;color:#333;line-height:1.6}
+        .container{width:90%;max-width:1200px;margin:0 auto;padding:0 15px}
+        .top-actions-bar{background:#1a2530;padding:8px 0;font-size:.85rem}
+        .top-actions-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+        .dropdown-container{position:relative;display:inline-block}
+        .dropdown-arrow{font-size:.7em;margin-left:5px}
+        .dropdown-content{display:none;position:absolute;background:#1a2530;min-width:220px;max-height:400px;overflow-y:auto;z-index:1000;border-radius:4px;top:100%;left:0;border:1px solid #2c3e50}
+        .dropdown-container:hover .dropdown-content{display:block}
+        .dropdown-content a{color:white;padding:10px 15px;text-decoration:none;display:block;font-size:.85rem;border-bottom:1px solid #2c3e50;cursor:pointer}
+        .dropdown-content a:hover{background:#2c3e50;color:var(--secondary)}
+        .platform-tagline{color:#ecf0f1;font-weight:600;cursor:pointer}
+        .quick-actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+        .quick-action-link{color:white;text-decoration:none;display:flex;align-items:center;gap:5px;cursor:pointer}
+        .quick-action-link:hover{color:var(--secondary)}
+        header{background:var(--primary);color:white;padding:1rem 0;box-shadow:0 4px 12px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
+        .header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+        .logo{display:flex;align-items:center;gap:15px}
+        .logo h1{font-size:1.6rem}
+        .logo span{color:var(--secondary)}
+        .logo-icon{font-size:2rem;color:var(--secondary)}
+        .logo-subtitle{font-size:.8rem;color:#bdc3c7}
+        .main-nav ul{display:flex;list-style:none;gap:12px;flex-wrap:wrap}
+        .main-nav a{color:white;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:4px;transition:background .3s}
+        .main-nav a:hover,.main-nav a.active{background:var(--secondary)}
+        .header-actions{display:flex;gap:8px;align-items:center}
+        .header-btn{background:var(--secondary);color:white;border:none;padding:8px 12px;border-radius:4px;cursor:pointer;font-weight:600;transition:all .3s;display:flex;align-items:center;gap:5px}
+        .admin-btn{background:var(--admin)}
+        .login-header-btn{background:var(--success)}
+        .hero{background:linear-gradient(rgba(44,62,80,.9),rgba(44,62,80,.8)),url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');background-size:cover;background-position:center;color:white;padding:3.5rem 0;text-align:center}
+        .hero h2{font-size:2.5rem;margin-bottom:1rem}
+        .hero p{font-size:1.1rem;max-width:800px;margin:0 auto 2rem}
+        .cta-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+        .btn{padding:12px 24px;border-radius:30px;font-weight:600;cursor:pointer;border:none;transition:all .3s;font-size:1rem;display:inline-flex;align-items:center;gap:8px}
+        .btn-primary{background:var(--secondary);color:white}
+        .btn-primary:hover{background:#2980b9;transform:translateY(-3px)}
+        .btn-employer{background:var(--warning);color:white}
+        .btn-worker{background:#17a2b8;color:white}
+        .btn-admin{background:var(--admin);color:white}
+        .btn-premium{background:var(--premium);color:var(--primary)}
+        .btn-danger{background:var(--accent);color:white}
+        .btn-success{background:var(--success);color:white}
+        .visitor-welcome{background:#e8f4fc;padding:.8rem 0;display:none}
+        .visitor-welcome.show{display:block}
+        .visitor-welcome .container{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+        .user-status-indicator{background:#f8f9fa;padding:.75rem 1rem;border-radius:8px;margin-bottom:1.5rem;border:1px solid #dee2e6;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+        .premium-badge,.free-badge,.visitor-badge{padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+        .premium-badge{background:var(--premium);color:var(--primary)}
+        .free-badge{background:var(--free);color:white}
+        .visitor-badge{background:var(--visitor);color:white}
+        .status-pending{background:var(--warning);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
+        .status-active{background:var(--success);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
+        .status-expired{background:var(--accent);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
+        .status-paused{background:#95a5a6;color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
+        .remaining-count{background:var(--secondary);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem}
+        .status-logout-btn{background:var(--accent);color:white;border:none;padding:4px 12px;border-radius:15px;cursor:pointer}
+        .view-tabs{display:flex;justify-content:center;margin-bottom:2rem;border-bottom:2px solid #ddd;flex-wrap:wrap;gap:5px}
+        .tab-btn{padding:12px 25px;background:0;border:none;font-size:1rem;font-weight:600;color:#666;cursor:pointer;transition:color .3s}
+        .tab-btn.active{color:var(--secondary);border-bottom:3px solid var(--secondary)}
+        .tab-content{display:none;animation:fadeIn .5s}
+        .tab-content.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .job-listings,.worker-listings{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:25px;margin-bottom:3rem}
+        .job-card,.worker-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.08);transition:transform .3s;position:relative}
+        .job-card:hover,.worker-card:hover{transform:translateY(-5px)}
+        .job-header,.worker-header{background:var(--primary);color:white;padding:1.2rem}
+        .vacancy-badge{position:absolute;top:10px;right:10px;background:var(--secondary);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem}
+        .job-body,.worker-body{padding:1.5rem}
+        .detail-row{display:flex;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #eee}
+        .detail-label{font-weight:600;color:#555}
+        .job-footer,.worker-footer{background:#f8f9fa;padding:1.2rem;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+        .contact-btn{background:var(--secondary);color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer}
+        .post-form,.registration-panel{background:white;padding:2.5rem;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.08);max-width:800px;margin:0 auto 3rem}
+        .form-row{display:flex;gap:20px;margin-bottom:1rem;flex-wrap:wrap}
+        .form-group{flex:1;margin-bottom:1rem}
+        .form-group label{display:block;margin-bottom:8px;font-weight:600;color:var(--primary)}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+        .password-wrapper{position:relative;display:flex;align-items:center}
+        .password-wrapper input{width:100%;padding-right:45px}
+        .password-toggle{position:absolute;right:10px;cursor:pointer;color:#666;background:none;border:none;font-size:1.1rem;padding:5px}
+        .password-toggle:hover{color:var(--primary)}
+        .submit-btn{width:100%;padding:15px;background:var(--success);color:white;border:none;border-radius:6px;font-size:1.1rem;font-weight:600;cursor:pointer}
+        .premium-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-bottom:3rem}
+        .plan-card{background:white;border-radius:10px;padding:2rem;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+        .plan-card.premium{border:2px solid var(--premium);position:relative}
+        .plan-card.premium::before{content:'RECOMMENDED';position:absolute;top:15px;right:-30px;background:var(--premium);color:var(--primary);padding:5px 30px;font-size:.7rem;font-weight:700;transform:rotate(45deg)}
+        .plan-price{font-size:2.5rem;font-weight:700;margin:1rem 0}
+        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:1000;justify-content:center;align-items:center}
+        .modal-content{background:white;width:90%;max-width:600px;border-radius:10px;padding:2rem;max-height:80vh;overflow-y:auto}
+        .close-modal{float:right;font-size:1.5rem;cursor:pointer}
+        .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:30px}
+        .stat-box{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:20px;border-radius:10px;text-align:center}
+        .stat-number{font-size:2rem;font-weight:700}
+        .admin-sub-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;border-bottom:2px solid #ddd;padding-bottom:10px}
+        .admin-sub-tab{padding:10px 20px;background:#f0f0f0;border:none;border-radius:5px;cursor:pointer;font-weight:600}
+        .admin-sub-tab.active{background:var(--admin);color:white}
+        .admin-table{width:100%;border-collapse:collapse}
+        .admin-table th,.admin-table td{padding:12px;text-align:left;border-bottom:1px solid #ddd}
+        .admin-table tr:hover{background:#f5f5f5}
+        .action-btn{padding:5px 10px;margin:2px;border:none;border-radius:3px;cursor:pointer;font-size:12px}
+        .action-delete{background:#e74c3c;color:white}
+        .action-premium{background:#f1c40f;color:#333}
+        .action-view{background:#3498db;color:white}
+        .legal-content{background:white;padding:2rem;border-radius:10px;margin:2rem 0;line-height:1.8}
+        .legal-content h2{color:var(--primary);margin-bottom:1rem}
+        .legal-content h3{color:var(--primary);margin-top:1.5rem;margin-bottom:1rem}
+        .legal-content h4{color:var(--secondary);margin-top:1rem;margin-bottom:.5rem}
+        footer{background:#2c3e50;color:white;padding:3rem 0 1.5rem;margin-top:3rem}
+        .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-bottom:2rem}
+        .footer-content a{color:#ddd;text-decoration:none}
+        .footer-content a:hover{color:var(--secondary)}
+        .copyright{text-align:center;padding-top:1.5rem;border-top:1px solid #444}
+        .developer-credit{font-size:.85rem;margin-top:10px;color:#aaa}
+        @media(max-width:768px){.hero h2{font-size:1.8rem}.job-listings,.worker-listings{grid-template-columns:1fr}.form-row{flex-direction:column}.top-actions-content{flex-direction:column;text-align:center}}
+        .admin-controls{background:white;padding:1.5rem;border-radius:10px;margin-bottom:2rem;display:flex;gap:10px;flex-wrap:wrap}
+        .admin-mode-indicator{background:var(--admin);color:white;padding:10px 20px;border-radius:5px;font-weight:600}
+        .info-box{background:#fff3cd;padding:15px;border-radius:10px;margin-bottom:20px;border-left:4px solid #ffc107}
+        .info-box p{margin:0;color:#856404}
+        .request-badge-pending{background:var(--warning);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
+        .request-badge-approved{background:var(--success);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
+        .request-badge-rejected{background:var(--accent);color:white;padding:4px 10px;border-radius:15px;font-size:.8rem;font-weight:700}
     </style>
 </head>
 <body>
-    <!-- Top Actions Bar - ONLY ONE Sign In button here -->
-    <div class="top-actions-bar">
-        <div class="container top-actions-content">
-            <div class="platform-tagline dropdown-container">
-                📂 Browse Categories ▼
-                <div class="dropdown-content">
-                    <a onclick="filterJobs('All')">📋 All Categories</a>
-                    <a onclick="filterJobs('Construction')">🏗️ Construction</a>
-                    <a onclick="filterJobs('Electrical')">⚡ Electrical</a>
-                    <a onclick="filterJobs('Plumbing')">🔧 Plumbing</a>
-                    <a onclick="filterJobs('Chefs')">🍳 Chefs</a>
-                    <a onclick="filterJobs('Cleaners')">🧹 Cleaners</a>
-                    <a onclick="filterJobs('Security')">🛡️ Security</a>
-                    <a onclick="filterJobs('Drivers')">🚚 Drivers/Trucking</a>
-                    <a onclick="filterJobs('Farms')">🌾 Farms</a>
-                    <a onclick="filterJobs('Shops')">🏪 Shops</a>
-                    <a onclick="filterJobs('Sales')">📈 Sales</a>
-                    <a onclick="filterJobs('Care Givers')">👵 Care Givers</a>
-                    <a onclick="filterJobs('House Keeping')">🏠 House Keeping</a>
-                    <a onclick="filterJobs('Baby Sitting')">👶 Baby Sitting</a>
-                    <a onclick="filterJobs('Tailoring')">✂️ Tailoring</a>
-                    <a onclick="filterJobs('Hardware')">🔨 Hardware</a>
-                    <a onclick="filterJobs('Hotel attendants')">🏨 Hotel Attendants</a>
-                    <a onclick="filterJobs('Property Maintenance')">🏢 Property Maintenance</a>
-                    <a onclick="filterJobs('Delivery services')">📦 Delivery Services</a>
-                    <a onclick="filterJobs('Clerks')">📋 Clerks</a>
-                    <a onclick="filterJobs('Property Managers')">🏘️ Property Managers</a>
-                    <a onclick="filterJobs('Manufacturers')">🏭 Manufacturers</a>
-                    <a onclick="filterJobs('Industries')">⚙️ Industries</a>
-                    <a onclick="filterJobs('Tilling')">🌱 Tilling</a>
-                    <a onclick="filterJobs('Others')">📌 Others</a>
-                </div>
-            </div>
-            <div class="quick-actions">
-                <a href="#" class="quick-action-link" onclick="location.reload()">
-                    <i class="fas fa-sync-alt"></i> Refresh
-                </a>
-                <a href="#" class="quick-action-link" onclick="showTab('premium')">
-                    <i class="fas fa-crown"></i> Go Premium
-                </a>
-                <a href="#" class="quick-action-link" onclick="showTab('updates')">
-                    <i class="fas fa-bell"></i> Updates
-                </a>
-                <button class="header-btn admin-btn" onclick="showAdminLoginModal()">
-                    <i class="fas fa-user-shield"></i> Admin
-                </button>
-                <button class="header-btn login-header-btn" onclick="showLoginModal()">
-                    <i class="fas fa-sign-in-alt"></i> Sign In / Sign Up
-                </button>
-            </div>
-        </div>
-    </div>
+<div class="top-actions-bar"><div class="container top-actions-content"><div class="dropdown-container"><span class="platform-tagline">📂 Browse Categories ▼</span><div class="dropdown-content"><a onclick="filterJobs('All')">📋 All Categories</a><a onclick="filterJobs('Construction')">🏗️ Construction</a><a onclick="filterJobs('Electrical')">⚡ Electrical</a><a onclick="filterJobs('Plumbing')">🔧 Plumbing</a><a onclick="filterJobs('Chefs')">🍳 Chefs</a><a onclick="filterJobs('Cleaners')">🧹 Cleaners</a><a onclick="filterJobs('Security')">🛡️ Security</a><a onclick="filterJobs('Drivers')">🚚 Drivers/Trucking</a><a onclick="filterJobs('Farms')">🌾 Farms</a><a onclick="filterJobs('Shops')">🏪 Shops</a><a onclick="filterJobs('Sales')">📈 Sales</a><a onclick="filterJobs('Care Givers')">👵 Care Givers</a><a onclick="filterJobs('House Keeping')">🏠 House Keeping</a><a onclick="filterJobs('Baby Sitting')">👶 Baby Sitting</a><a onclick="filterJobs('Tailoring')">✂️ Tailoring</a><a onclick="filterJobs('Hardware')">🔨 Hardware</a><a onclick="filterJobs('Hotel attendants')">🏨 Hotel Attendants</a><a onclick="filterJobs('Property Maintenance')">🏢 Property Maintenance</a><a onclick="filterJobs('Delivery services')">📦 Delivery Services</a><a onclick="filterJobs('Clerks')">📋 Clerks</a><a onclick="filterJobs('Property Managers')">🏘️ Property Managers</a><a onclick="filterJobs('Manufacturers')">🏭 Manufacturers</a><a onclick="filterJobs('Industries')">⚙️ Industries</a><a onclick="filterJobs('Tilling')">🌱 Tilling</a><a onclick="filterJobs('Others')">📌 Others</a></div></div><div class="quick-actions"><a href="#" class="quick-action-link" onclick="location.reload()"><i class="fas fa-sync-alt"></i> Refresh</a><a href="#" class="quick-action-link" onclick="showTab('premium')"><i class="fas fa-crown"></i> Go Premium</a><a href="#" class="quick-action-link" onclick="showTab('updates')"><i class="fas fa-bell"></i> Updates</a><button class="header-btn admin-btn" onclick="showAdminLoginModal()"><i class="fas fa-user-shield"></i> Admin</button><button class="header-btn login-header-btn" onclick="showLoginModal()"><i class="fas fa-sign-in-alt"></i> Sign In / Sign Up</button></div></div></div>
 
-    <!-- Header - NO Sign In button here, only logo and navigation -->
-    <header>
-        <div class="container header-content">
-            <div class="logo">
-                <i class="fas fa-handshake logo-icon"></i>
-                <div>
-                    <h1>BOSS & <span>WATU WA MKONO</span></h1>
-                    <p class="logo-subtitle">Employers & unskilled workers connection</p>
-                </div>
-            </div>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#" onclick="showTab('jobs')" class="active" id="nav-jobs">Home</a></li>
-                    <li><a href="#" onclick="showTab('jobs')">Job Listings</a></li>
-                    <li><a href="#" onclick="showTab('workers')">Available Workers</a></li>
-                    <li><a href="#" onclick="showTab('post-job')">Post a Job</a></li>
-                    <li><a href="#" onclick="showTab('post-worker')">Post Availability</a></li>
-                </ul>
-            </nav>
-            <div class="header-actions" id="headerActions">
-                <!-- Empty - Sign In is only in top bar -->
-            </div>
-        </div>
-    </header>
+<header><div class="container header-content"><div class="logo"><i class="fas fa-handshake logo-icon"></i><div><h1>BOSS & <span>WATU WA MKONO</span></h1><p class="logo-subtitle">Employers & unskilled workers connection</p></div></div><nav class="main-nav"><ul><li><a href="#" onclick="showTab('jobs')" class="active" id="nav-jobs">Home</a></li><li><a href="#" onclick="showTab('jobs')">Job Listings</a></li><li><a href="#" onclick="showTab('workers')">Available Workers</a></li><li><a href="#" onclick="showTab('post-job')">Post a Job</a></li><li><a href="#" onclick="showTab('post-worker')">Post Availability</a></li></ul></nav><div class="header-actions" id="headerActions"></div></div></header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h2>Direct Connection Platform</h2>
-            <p>Employers post jobs with vacancies, Workers post availability with times. Immediate contact for quick hiring.</p>
-            <div class="cta-buttons">
-                <button class="btn btn-employer" onclick="showTab('post-job')">
-                    <i class="fas fa-briefcase"></i> Post Job (Employers)
-                </button>
-                <button class="btn btn-worker" onclick="showTab('post-worker')">
-                    <i class="fas fa-user-check"></i> Post Availability (Workers)
-                </button>
-                <button class="btn btn-primary" onclick="showTab('workers')">
-                    <i class="fas fa-search"></i> Browse Available Workers
-                </button>
-            </div>
-        </div>
-    </section>
+<section class="hero"><div class="container"><h2>Direct Connection Platform</h2><p>Employers post jobs with vacancies, Workers post availability with times. Immediate contact for quick hiring.</p><div class="cta-buttons"><button class="btn btn-employer" onclick="showTab('post-job')"><i class="fas fa-briefcase"></i> Post Job (Employers)</button><button class="btn btn-worker" onclick="showTab('post-worker')"><i class="fas fa-user-check"></i> Post Availability (Workers)</button><button class="btn btn-primary" onclick="showTab('workers')"><i class="fas fa-search"></i> Browse Available Workers</button></div></div></section>
 
-    <!-- Visitor Welcome Banner -->
-    <div class="visitor-welcome" id="visitorWelcome">
-        <div class="container">
-            <div>
-                <h3><i class="fas fa-user-clock"></i> Welcome, Visitor!</h3>
-                <p>You can view up to <strong>5 job listings</strong> and <strong>5 worker profiles</strong> for free today.</p>
-                <small>Your free views reset in <span id="visitorResetTime">24</span> hours.</small>
-            </div>
-            <div>
-                <button class="btn btn-primary" onclick="showLoginModal()">Sign In / Sign Up</button>
-                <button class="btn btn-premium" onclick="showTab('premium')">Go Premium</button>
-            </div>
-        </div>
-    </div>
+<div class="visitor-welcome" id="visitorWelcome"><div class="container"><div style="flex:1;"><h3 style="display:flex;align-items:center;gap:10px;margin-bottom:5px;"><i class="fas fa-user-clock" style="color:#9b59b6;"></i> Welcome, Visitor!</h3><p style="margin-bottom:3px;">View <strong>5 job listings</strong> and <strong>5 worker profiles</strong> for free today.</p><small style="color:#666;">Your free views reset in <span id="visitorResetTime">24</span> hours.</small></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn btn-premium" onclick="showTab('premium')" style="white-space:nowrap;"><i class="fas fa-crown"></i> Go Premium</button></div></div></div>
 
-    <!-- Main Content -->
-    <div class="container">
-        <!-- User Status Indicator -->
-        <div class="user-status-indicator" id="userStatusIndicator" style="display: none;">
-            <div class="user-status-left">
-                <span id="userStatusBadge" class="visitor-badge"><i class="fas fa-user-clock"></i> Visitor</span>
-                <span id="userStatusText">Viewing as visitor</span>
-            </div>
-            <div class="user-status-right">
-                <span class="remaining-count" id="jobViewsRemaining">Jobs: 5/5</span>
-                <span class="remaining-count" id="workerViewsRemaining">Workers: 5/5</span>
-                <button class="status-logout-btn" id="logoutStatusBtn" onclick="logout()" style="display: none;">Logout</button>
-            </div>
-        </div>
+<div class="container"><div class="user-status-indicator" id="userStatusIndicator" style="display:none"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span id="userStatusBadge" class="visitor-badge"><i class="fas fa-user-clock"></i> Visitor</span><span id="userStatusText" style="font-weight:500;">Browsing as visitor</span></div><div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap;"><span class="remaining-count" id="jobViewsRemaining">Jobs: 5/5</span><span class="remaining-count" id="workerViewsRemaining">Workers: 5/5</span><button class="status-logout-btn" id="logoutStatusBtn" onclick="logout()" style="display:none"><i class="fas fa-sign-out-alt"></i> Logout</button></div></div>
 
-        <!-- Filter Status -->
-        <div class="admin-controls" id="filterStatusIndicator" style="display: none; background-color: #e8f4fc;">
-            <i class="fas fa-filter"></i>
-            <span>Viewing: <strong id="currentFilterText">All Categories</strong></span>
-            <button class="btn" onclick="clearJobFilter()" style="padding: 5px 10px;">Clear Filter</button>
-        </div>
+<div class="admin-controls" id="filterStatusIndicator" style="display:none;background:#e8f4fc;padding:15px;border-radius:10px;margin-bottom:20px"><i class="fas fa-filter"></i> <span>Viewing: <strong id="currentFilterText">All Categories</strong></span><button class="btn" onclick="clearJobFilter()" style="padding:5px 10px">Clear Filter</button></div>
 
-        <!-- Tabs -->
-        <div class="view-tabs">
-            <button class="tab-btn active" data-tab="jobs">📋 Job Listings</button>
-            <button class="tab-btn" data-tab="workers">👥 Available Workers</button>
-            <button class="tab-btn" data-tab="post-job">📝 Post a Job</button>
-            <button class="tab-btn" data-tab="post-worker">✅ Post Availability</button>
-            <button class="tab-btn" data-tab="premium">⭐ Premium</button>
-            <button class="tab-btn" data-tab="updates">📢 Updates</button>
-            <button class="tab-btn" data-tab="privacy">🔒 Privacy Policy</button>
-            <button class="tab-btn" data-tab="terms">⚖️ Terms of Service</button>
-            <button class="tab-btn admin-only-tab" data-tab="admin" style="display: none;">🔧 Admin Panel</button>
-        </div>
+<div class="view-tabs"><button class="tab-btn active" data-tab="jobs">📋 Job Listings</button><button class="tab-btn" data-tab="workers">👥 Available Workers</button><button class="tab-btn" data-tab="post-job">📝 Post a Job</button><button class="tab-btn" data-tab="post-worker">✅ Post Availability</button><button class="tab-btn" data-tab="premium">⭐ Premium</button><button class="tab-btn" data-tab="updates">📢 Updates</button><button class="tab-btn admin-only-tab" data-tab="admin" style="display:none">🔧 Admin Panel</button></div>
 
-        <!-- Jobs Tab -->
-        <div class="tab-content active" id="jobs-tab">
-            <h2 class="section-title">Available Job Opportunities</h2>
-            <div class="job-listings" id="jobListings">
-                <div class="loading" style="text-align: center; padding: 40px;">Loading jobs...</div>
-            </div>
-        </div>
+<div class="tab-content active" id="jobs-tab"><h2 class="section-title">Available Job Opportunities</h2><div class="job-listings" id="jobListings"><div style="text-align:center;padding:40px">Loading jobs...</div></div></div>
 
-        <!-- Workers Tab -->
-        <div class="tab-content" id="workers-tab">
-            <h2 class="section-title">Available Workers</h2>
-            <div class="worker-listings" id="workerListings">
-                <div class="loading" style="text-align: center; padding: 40px;">Loading workers...</div>
-            </div>
-        </div>
+<div class="tab-content" id="workers-tab"><h2 class="section-title">Available Workers</h2><div class="worker-listings" id="workerListings"><div style="text-align:center;padding:40px">Loading workers...</div></div></div>
 
-        <!-- Post Job Tab -->
-        <div class="tab-content" id="post-job-tab">
-            <div class="post-form" id="jobRegistrationPanel">
-                <h3>Register or Login to Post a Job</h3>
-                <div style="margin-bottom: 20px;">
-                    <h4>Existing User? Login</h4>
-                    <input type="tel" id="loginJobPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <input type="password" id="loginJobPassword" placeholder="Password" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <button class="btn btn-primary" onclick="loginForJobPosting()">Login & Continue</button>
-                </div>
-                <hr>
-                <div style="margin-top: 20px;">
-                    <h4>New User? Register</h4>
-                    <input type="tel" id="registerJobPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <input type="text" id="registerJobName" placeholder="Your Name / Company Name" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <input type="password" id="registerJobPassword" placeholder="Password (min 6 characters)" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <button class="btn btn-success" onclick="registerForJobPosting()">Register & Continue</button>
-                </div>
-            </div>
+<div class="tab-content" id="post-job-tab"><div class="post-form" id="jobRegistrationPanel"><h3>Register or Login to Post a Job</h3><div style="margin-bottom:20px"><h4>Existing User? Login</h4><input type="tel" id="loginJobPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width:100%;margin-bottom:10px"><div class="form-group" style="width:100%;margin-bottom:10px"><div class="password-wrapper"><input type="password" id="loginJobPassword" placeholder="Password"><button type="button" class="password-toggle" onclick="togglePassword('loginJobPassword', this)"><i class="fas fa-eye"></i></button></div></div><button class="btn btn-primary" onclick="loginForJobPosting()">Login & Continue</button></div><hr><div style="margin-top:20px"><h4>New User? Register</h4><input type="tel" id="registerJobPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width:100%;margin-bottom:10px"><input type="text" id="registerJobName" placeholder="Your Name / Company Name" class="form-group" style="width:100%;margin-bottom:10px"><div class="form-group" style="width:100%;margin-bottom:10px"><div class="password-wrapper"><input type="password" id="registerJobPassword" placeholder="Password (min 6 characters)"><button type="button" class="password-toggle" onclick="togglePassword('registerJobPassword', this)"><i class="fas fa-eye"></i></button></div></div><button class="btn btn-success" onclick="registerForJobPosting()">Register & Continue</button></div></div><form class="post-form" id="postJobForm" style="display:none"><div class="phone-display-box" style="background:#e8f4fc;padding:10px;border-radius:5px;margin-bottom:20px"><strong>Your Phone:</strong> <span id="registeredJobPhoneDisplay"></span></div><div class="form-row"><div class="form-group"><label>Company Name *</label><input type="text" id="companyName" required></div><div class="form-group"><label>Job Title *</label><input type="text" id="jobTitle" required></div></div><div class="form-row"><div class="form-group"><label>Category *</label><select id="jobCategory" required><option>Construction</option><option>Electrical</option><option>Plumbing</option><option>Chefs</option><option>Cleaners</option><option>Security</option><option>Drivers</option><option>Farms</option><option>Shops</option><option>Sales</option><option>Care Givers</option><option>House Keeping</option><option>Baby Sitting</option><option>Tailoring</option><option>Hardware</option><option>Hotel attendants</option><option>Property Maintenance</option><option>Delivery services</option><option>Clerks</option><option>Property Managers</option><option>Manufacturers</option><option>Industries</option><option>Tilling</option><option>Others</option></select></div><div class="form-group"><label>Location *</label><input type="text" id="jobLocation" required></div></div><div class="form-row"><div class="form-group"><label>Vacancies *</label><input type="number" id="vacancies" value="1" required></div><div class="form-group"><label>Payment *</label><input type="text" id="jobPay" placeholder="KES 800/day" required></div></div><div class="form-row"><div class="form-group"><label>Gender Preference *</label><select id="jobGender" required><option>Male</option><option>Female</option><option>Both</option><option>No Preference</option></select></div></div><div class="form-group"><label>Description *</label><textarea id="jobDescription" rows="4" required></textarea></div><button type="submit" class="submit-btn">Post Job</button></form></div>
 
-            <form class="post-form" id="postJobForm" style="display: none;">
-                <div class="phone-display-box" style="background: #e8f4fc; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
-                    <strong>Your Phone:</strong> <span id="registeredJobPhoneDisplay"></span>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Company Name *</label>
-                        <input type="text" id="companyName" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Job Title *</label>
-                        <input type="text" id="jobTitle" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Category *</label>
-                        <select id="jobCategory" required>
-                            <option>Construction</option><option>Electrical</option><option>Plumbing</option>
-                            <option>Chefs</option><option>Cleaners</option><option>Security</option>
-                            <option>Drivers</option><option>Farms</option><option>Shops</option>
-                            <option>Sales</option><option>Care Givers</option><option>House Keeping</option>
-                            <option>Baby Sitting</option><option>Tailoring</option><option>Hardware</option>
-                            <option>Hotel attendants</option><option>Property Maintenance</option>
-                            <option>Delivery services</option><option>Clerks</option><option>Property Managers</option>
-                            <option>Manufacturers</option><option>Industries</option><option>Tilling</option>
-                            <option>Others</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Location *</label>
-                        <input type="text" id="jobLocation" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Vacancies *</label>
-                        <input type="number" id="vacancies" value="1" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Payment *</label>
-                        <input type="text" id="jobPay" placeholder="KES 800/day" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Gender Preference *</label>
-                        <select id="jobGender" required>
-                            <option>Male</option><option>Female</option><option>Both</option><option>No Preference</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Description *</label>
-                    <textarea id="jobDescription" rows="4" required></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Post Job</button>
-            </form>
-        </div>
+<div class="tab-content" id="post-worker-tab"><div class="post-form" id="workerRegistrationPanel"><h3>Register or Login to Post Availability</h3><div style="margin-bottom:20px"><h4>Existing User? Login</h4><input type="tel" id="loginWorkerPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width:100%;margin-bottom:10px"><div class="form-group" style="width:100%;margin-bottom:10px"><div class="password-wrapper"><input type="password" id="loginWorkerPassword" placeholder="Password"><button type="button" class="password-toggle" onclick="togglePassword('loginWorkerPassword', this)"><i class="fas fa-eye"></i></button></div></div><button class="btn btn-primary" onclick="loginForWorkerPosting()">Login & Continue</button></div><hr><div style="margin-top:20px"><h4>New User? Register</h4><input type="tel" id="registerWorkerPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width:100%;margin-bottom:10px"><input type="text" id="registerWorkerName" placeholder="Your Full Name" class="form-group" style="width:100%;margin-bottom:10px"><div class="form-group" style="width:100%;margin-bottom:10px"><div class="password-wrapper"><input type="password" id="registerWorkerPassword" placeholder="Password (min 6 characters)"><button type="button" class="password-toggle" onclick="togglePassword('registerWorkerPassword', this)"><i class="fas fa-eye"></i></button></div></div><button class="btn btn-success" onclick="registerForWorkerPosting()">Register & Continue</button></div></div><form class="post-form" id="postWorkerForm" style="display:none"><div class="phone-display-box" style="background:#e8f4fc;padding:10px;border-radius:5px;margin-bottom:20px"><strong>Your Phone:</strong> <span id="registeredWorkerPhoneDisplay"></span></div><div class="form-row"><div class="form-group"><label>Your Name *</label><input type="text" id="workerName" required></div><div class="form-group"><label>Gender *</label><select id="workerGender" required><option>Male</option><option>Female</option><option>Trans</option><option>Prefer not to say</option></select></div></div><div class="form-group"><label>Location *</label><input type="text" id="workerLocation" required></div><div class="form-row"><div class="form-group"><label>Available From</label><input type="time" id="availableFrom" value="08:00" required></div><div class="form-group"><label>Available To</label><input type="time" id="availableTo" value="17:00" required></div></div><div class="form-group"><label>Additional Info</label><textarea id="workerDescription" rows="3"></textarea></div><button type="submit" class="submit-btn">Post Availability</button></form></div>
 
-        <!-- Post Worker Tab -->
-        <div class="tab-content" id="post-worker-tab">
-            <div class="post-form" id="workerRegistrationPanel">
-                <h3>Register or Login to Post Availability</h3>
-                <div style="margin-bottom: 20px;">
-                    <h4>Existing User? Login</h4>
-                    <input type="tel" id="loginWorkerPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <input type="password" id="loginWorkerPassword" placeholder="Password" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <button class="btn btn-primary" onclick="loginForWorkerPosting()">Login & Continue</button>
-                </div>
-                <hr>
-                <div style="margin-top: 20px;">
-                    <h4>New User? Register</h4>
-                    <input type="tel" id="registerWorkerPhone" placeholder="Phone Number (+254112168732)" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <input type="text" id="registerWorkerName" placeholder="Your Full Name" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <input type="password" id="registerWorkerPassword" placeholder="Password (min 6 characters)" class="form-group" style="width: 100%; margin-bottom: 10px;">
-                    <button class="btn btn-success" onclick="registerForWorkerPosting()">Register & Continue</button>
-                </div>
-            </div>
+<div class="tab-content" id="premium-tab"><h2 class="section-title">Upgrade to Premium</h2><p style="text-align:center">Unlock unlimited access for only <strong>$1 per year</strong>!</p><div class="info-box"><p><i class="fas fa-info-circle"></i> <strong>How it works:</strong> Click "Request Premium" below. Admin will verify your M-Pesa payment (<strong>+254112168732</strong>) and activate your premium account within 24 hours.</p></div><div class="premium-plans"><div class="plan-card"><i class="fas fa-user" style="font-size:3rem"></i><h3>Free Plan</h3><div class="plan-price">$0</div><ul style="text-align:left"><li>✓ 3 posts per day</li><li>✓ 10 job views</li><li>✓ 10 worker contacts</li><li>✓ 7-day listing validity</li></ul><button class="btn btn-primary" onclick="showLoginModal()">Get Started</button></div><div class="plan-card premium"><i class="fas fa-crown" style="font-size:3rem;color:var(--premium)"></i><h3>Premium Plan</h3><div class="plan-price">$1<small>/year</small></div><ul style="text-align:left"><li>✓ Unlimited job posts</li><li>✓ Unlimited views</li><li>✓ Unlimited contacts</li><li>✓ 30-day listing validity</li><li>✓ Premium badge</li><li>✓ Priority support</li></ul><button class="btn btn-premium" onclick="requestPremium()" style="width:100%;"><i class="fas fa-paper-plane"></i> Request Premium ($1)</button><p style="font-size:0.8rem;margin-top:10px;color:#666;"><i class="fas fa-clock"></i> Admin will activate within 24 hours after payment</p></div></div></div>
 
-            <form class="post-form" id="postWorkerForm" style="display: none;">
-                <div class="phone-display-box" style="background: #e8f4fc; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
-                    <strong>Your Phone:</strong> <span id="registeredWorkerPhoneDisplay"></span>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Your Name *</label>
-                        <input type="text" id="workerName" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Gender *</label>
-                        <select id="workerGender" required>
-                            <option>Male</option><option>Female</option><option>Trans</option><option>Prefer not to say</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Location *</label>
-                    <input type="text" id="workerLocation" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Available From</label>
-                        <input type="time" id="availableFrom" value="08:00" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Available To</label>
-                        <input type="time" id="availableTo" value="17:00" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Additional Info</label>
-                    <textarea id="workerDescription" rows="3"></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Post Availability</button>
-            </form>
-        </div>
+<div class="tab-content" id="updates-tab"><h2 class="section-title">Platform Updates</h2><div id="updatesContainer"><div style="background:white;padding:20px;border-radius:10px;margin-bottom:15px"><h3>🎉 Platform Launched!</h3><p>Welcome to Boss & Watu Wa Mkono - Connect with employers and workers directly!</p><small>January 2026</small></div><div style="background:white;padding:20px;border-radius:10px;margin-bottom:15px"><h3>⭐ Premium Features Available</h3><p>Upgrade to Premium for only $1/year. Request now and admin will activate within 24 hours!</p><small>August 2026</small></div></div></div>
 
-        <!-- Premium Tab -->
-        <div class="tab-content" id="premium-tab">
-            <h2 class="section-title">Upgrade to Premium</h2>
-            <p style="text-align: center;">Unlock unlimited access for only <strong>$1 per year</strong>!</p>
-            
-            <div class="premium-plans">
-                <div class="plan-card">
-                    <i class="fas fa-user" style="font-size: 3rem;"></i>
-                    <h3>Free Plan</h3>
-                    <div class="plan-price">$0</div>
-                    <ul style="text-align: left;">
-                        <li>✓ 3 posts per day</li>
-                        <li>✓ 10 job views</li>
-                        <li>✓ 10 worker contacts</li>
-                        <li>✓ 7-day listing validity</li>
-                    </ul>
-                    <button class="btn btn-primary" onclick="showLoginModal()">Get Started</button>
-                </div>
-                
-                <div class="plan-card premium">
-                    <i class="fas fa-crown" style="font-size: 3rem; color: var(--premium-color);"></i>
-                    <h3>Premium Plan</h3>
-                    <div class="plan-price">$1<small>/year</small></div>
-                    <ul style="text-align: left;">
-                        <li>✓ Unlimited job posts</li>
-                        <li>✓ Unlimited views</li>
-                        <li>✓ Unlimited contacts</li>
-                        <li>✓ 30-day listing validity</li>
-                        <li>✓ Premium badge</li>
-                        <li>✓ Priority support</li>
-                    </ul>
-                    <button class="btn btn-premium" onclick="activatePremium()">Subscribe Now</button>
-                </div>
-            </div>
-        </div>
+<div class="tab-content" id="admin-tab"><h2 class="section-title">Admin Management Panel</h2><div id="adminLoginForm" style="text-align:center;padding:40px;background:white;border-radius:10px"><i class="fas fa-user-shield" style="font-size:48px;color:var(--admin)"></i><h3>Admin Login Required</h3><p>Enter admin password to access management features</p><div class="form-group" style="max-width:300px;margin:10px auto;"><div class="password-wrapper"><input type="password" id="adminPasswordInput" placeholder="Admin Password"><button type="button" class="password-toggle" onclick="togglePassword('adminPasswordInput', this)"><i class="fas fa-eye"></i></button></div></div><button class="btn btn-admin" onclick="adminLogin()">Login as Admin</button></div><div id="adminContent" style="display:none"><div class="admin-stats"><div class="stat-box"><div class="stat-number" id="statTotalUsers">0</div><div>Total Users</div></div><div class="stat-box"><div class="stat-number" id="statPremiumUsers">0</div><div>Premium Users</div></div><div class="stat-box"><div class="stat-number" id="statFreeUsers">0</div><div>Free Users</div></div><div class="stat-box"><div class="stat-number" id="statTotalJobs">0</div><div>Total Jobs</div></div><div class="stat-box"><div class="stat-number" id="statTotalWorkers">0</div><div>Total Workers</div></div><div class="stat-box"><div class="stat-number" id="statActiveListings">0</div><div>Active Listings</div></div><div class="stat-box"><div class="stat-number" id="statPendingRequests">0</div><div>Pending Requests</div></div></div><div class="admin-sub-tabs"><button class="admin-sub-tab active" onclick="showAdminSubTab('users')">👥 Users</button><button class="admin-sub-tab" onclick="showAdminSubTab('premium')">⭐ Premium</button><button class="admin-sub-tab" onclick="showAdminSubTab('jobs')">📋 Jobs</button><button class="admin-sub-tab" onclick="showAdminSubTab('workers')">👷 Workers</button><button class="admin-sub-tab" onclick="showAdminSubTab('requests')">📩 Requests</button><button class="admin-sub-tab" onclick="showAdminSubTab('reports')">🚩 Reports</button></div><div id="adminUsersTab" class="admin-sub-content"><div style="margin-bottom:20px"><input type="text" id="searchUsers" placeholder="Search by phone or name..." style="padding:10px;width:300px"><button class="btn btn-primary" onclick="searchUsers()">Search</button><button class="btn btn-success" onclick="showAddUserModal()">+ Add User</button><button class="btn btn-admin" onclick="refreshUsersList()">Refresh</button></div><div style="overflow-x:auto"><table class="admin-table"><thead style="background:var(--primary);color:white"><tr><th>Phone</th><th>Name</th><th>Type</th><th>Status</th><th>Premium</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="usersTableBody"><tr><td colspan="7" style="text-align:center;padding:40px">Loading users...</td></tr></tbody></table></div></div><div id="adminPremiumTab" class="admin-sub-content" style="display:none"><div style="margin-bottom:20px"><input type="text" id="searchPremium" placeholder="Search by phone..." style="padding:10px;width:300px"><button class="btn btn-primary" onclick="searchPremium()">Search</button><button class="btn btn-premium" onclick="showManualPremiumModal()">➕ Activate Premium</button><button class="btn btn-admin" onclick="refreshPremiumList()">Refresh</button></div><div style="overflow-x:auto"><table class="admin-table"><thead style="background:var(--primary);color:white"><tr><th>Phone</th><th>Name</th><th>Start Date</th><th>Expiry Date</th><th>Status</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="premiumTableBody"><tr><td colspan="7" style="text-align:center;padding:40px">Loading premium users...</td></tr></tbody></table></div></div><div id="adminJobsTab" class="admin-sub-content" style="display:none"><div style="margin-bottom:20px"><input type="text" id="searchJobs" placeholder="Search by title or company..." style="padding:10px;width:300px"><select id="filterJobStatus" style="padding:10px"><option value="all">All Jobs</option><option value="active">Active Only</option><option value="paused">Paused</option><option value="reported">Reported</option></select><button class="btn btn-primary" onclick="searchJobs()">Search</button><button class="btn btn-admin" onclick="refreshJobsList()">Refresh</button></div><div style="overflow-x:auto"><table class="admin-table"><thead style="background:var(--primary);color:white"><tr><th>Title</th><th>Company</th><th>Phone</th><th>Category</th><th>Status</th><th>Posted</th><th>Actions</th></tr></thead><tbody id="adminJobsTableBody"><tr><td colspan="7" style="text-align:center;padding:40px">Loading jobs...</td></tr></tbody></table></div></div><div id="adminWorkersTab" class="admin-sub-content" style="display:none"><div style="margin-bottom:20px"><input type="text" id="searchWorkers" placeholder="Search by name..." style="padding:10px;width:300px"><select id="filterWorkerStatus" style="padding:10px"><option value="all">All Workers</option><option value="active">Active Only</option><option value="paused">Paused</option><option value="reported">Reported</option></select><button class="btn btn-primary" onclick="searchWorkers()">Search</button><button class="btn btn-admin" onclick="refreshWorkersList()">Refresh</button></div><div style="overflow-x:auto"><table class="admin-table"><thead style="background:var(--primary);color:white"><tr><th>Name</th><th>Phone</th><th>Gender</th><th>Location</th><th>Status</th><th>Posted</th><th>Actions</th></tr></thead><tbody id="adminWorkersTableBody"><tr><td colspan="7" style="text-align:center;padding:40px">Loading workers...</td></tr></tbody></table></div></div><div id="adminRequestsTab" class="admin-sub-content" style="display:none"><div style="margin-bottom:20px"><button class="btn btn-admin" onclick="refreshPremiumRequests()"><i class="fas fa-sync-alt"></i> Refresh Requests</button></div><div style="overflow-x:auto"><table class="admin-table"><thead style="background:var(--primary);color:white"><tr><th>Phone</th><th>Name</th><th>Transaction</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead><tbody id="premiumRequestsBody"><tr><td colspan="6" style="text-align:center;padding:40px">No pending requests</td></tr></tbody></table></div></div><div id="adminReportsTab" class="admin-sub-content" style="display:none"><div style="margin-bottom:20px"><button class="btn btn-admin" onclick="refreshReportsList()">Refresh Reports</button></div><div style="overflow-x:auto"><table class="admin-table"><thead style="background:var(--primary);color:white"><tr><th>Type</th><th>Listing</th><th>Reported By</th><th>Reason</th><th>Date</th><th>Actions</th></tr></thead><tbody id="reportsTableBody"><tr><td colspan="6" style="text-align:center;padding:40px">No reports</td></tr></tbody></table></div></div><div style="margin-top:30px;text-align:center;padding:20px;background:#f8f9fa;border-radius:10px"><button class="btn btn-danger" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Exit Admin Mode</button></div></div></div></div>
 
-        <!-- Updates Tab -->
-        <div class="tab-content" id="updates-tab">
-            <h2 class="section-title">Platform Updates</h2>
-            <div id="updatesContainer">
-                <div class="update-item" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
-                    <h3>🎉 Platform Launched!</h3>
-                    <p>Welcome to Boss & Watu Wa Mkono - Connect with employers and workers directly!</p>
-                    <small>January 2026</small>
-                </div>
-                <div class="update-item" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
-                    <h3>⭐ Premium Features Available</h3>
-                    <p>Upgrade to Premium for only $1/year and get unlimited access to all features!</p>
-                    <small>January 2026</small>
-                </div>
-            </div>
-        </div>
+<footer><div class="container"><div class="footer-content"><div><h4>BOSS & WATU WA MKONO</h4><p>Direct connection platform for employers and workers in Kenya.</p><p><i class="fas fa-phone"></i> +254112168732</p><p><i class="fas fa-envelope"></i> safarisoftwares@gmail.com</p></div><div><h4>Quick Links</h4><ul style="list-style:none"><li><a href="#" onclick="showTab('jobs')">Find Jobs</a></li><li><a href="#" onclick="showTab('workers')">Find Workers</a></li><li><a href="#" onclick="showTab('premium')">Go Premium</a></li><li><a href="#" onclick="showPrivacyPolicy()">🔒 Privacy Policy</a></li><li><a href="#" onclick="showTermsOfService()">⚖️ Terms of Service</a></li></ul></div><div><h4>Safety Tips</h4><ul style="list-style:none"><li>✓ Meet in public places</li><li>✓ Verify identities before hiring</li><li>✓ Agree on terms upfront</li><li>✓ Report suspicious activity</li></ul></div></div><div class="copyright"><p>&copy; 2026 Safari Softwares. All rights reserved.</p><p class="developer-credit">Developed by <strong>Safari Softwares</strong> | safarisoftwares@gmail.com | +254112168732</p></div></div></footer>
 
-        <!-- Privacy Policy Tab -->
-        <div class="tab-content" id="privacy-tab">
-            <div class="legal-content">
-                <h2>Privacy Policy</h2>
-                <p><strong>Effective Date:</strong> January 1, 2026</p>
-                <p><strong>Last Updated:</strong> January 1, 2026</p>
-                
-                <h3>1. Introduction</h3>
-                <p>BOSS & WATU WA MKONO ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform.</p>
-                
-                <h3>2. Information We Collect</h3>
-                <h4>2.1 Personal Information</h4>
-                <p>We collect information that you voluntarily provide to us when you register, post listings, or contact other users.</p>
-                
-                <h3>3. How We Use Your Information</h3>
-                <p>We use the information to facilitate connections between employers and workers, process payments, and improve our platform.</p>
-                
-                <h3>4. Contact Information</h3>
-                <p><strong>Email:</strong> safarisoftwares@gmail.com</p>
-                <p><strong>Phone:</strong> +254112168732</p>
-                <p><strong>Developer:</strong> Safari Softwares</p>
-            </div>
-        </div>
+<div id="loginModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('loginModal')">&times;</span><h2>Sign In / Sign Up</h2><form id="loginFormModal"><div class="form-group"><label>Phone Number</label><input type="tel" id="modalLoginPhone" placeholder="+254112168732" required></div><div class="form-group"><label>Password</label><div class="password-wrapper"><input type="password" id="modalLoginPassword" required><button type="button" class="password-toggle" onclick="togglePassword('modalLoginPassword', this)"><i class="fas fa-eye"></i></button></div></div><button type="submit" class="btn btn-primary" style="width:100%">Sign In</button></form><hr style="margin:20px 0"><h3>Create New Account</h3><form id="registerFormModal"><div class="form-group"><label>Full Name</label><input type="text" id="modalRegName" required></div><div class="form-group"><label>Phone Number</label><input type="tel" id="modalRegPhone" placeholder="+254112168732" required></div><div class="form-group"><label>Password</label><div class="password-wrapper"><input type="password" id="modalRegPassword" placeholder="Minimum 6 characters" required><button type="button" class="password-toggle" onclick="togglePassword('modalRegPassword', this)"><i class="fas fa-eye"></i></button></div></div><div class="form-group"><label>I am a</label><select id="modalRegType"><option>employer</option><option>worker</option><option>both</option></select></div><button type="submit" class="btn btn-success" style="width:100%">Sign Up</button></form><p style="margin-top:15px;font-size:0.8rem;text-align:center">By signing up, you agree to our <a href="#" onclick="showTermsOfService()">Terms of Service</a> and <a href="#" onclick="showPrivacyPolicy()">Privacy Policy</a></p></div></div>
 
-        <!-- Terms of Service Tab -->
-        <div class="tab-content" id="terms-tab">
-            <div class="legal-content">
-                <h2>Terms of Service</h2>
-                <p><strong>Effective Date:</strong> January 1, 2026</p>
-                
-                <h3>1. Acceptance of Terms</h3>
-                <p>By accessing or using BOSS & WATU WA MKONO, you agree to be bound by these Terms of Service.</p>
-                
-                <h3>2. User Conduct</h3>
-                <p>You agree NOT to post false information, harass others, or use the platform for any unlawful purpose.</p>
-                
-                <h3>3. Premium Subscriptions</h3>
-                <p>Premium features cost $1 USD per year. Payments are non-refundable.</p>
-                
-                <h3>4. Contact Information</h3>
-                <p><strong>Email:</strong> safarisoftwares@gmail.com</p>
-                <p><strong>Phone:</strong> +254112168732</p>
-                <p><strong>Developer:</strong> Safari Softwares</p>
-            </div>
-        </div>
+<div id="adminLoginModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('adminLoginModal')">&times;</span><h2>Admin Login</h2><div class="form-group"><label>Admin Password</label><div class="password-wrapper"><input type="password" id="adminPassword" placeholder="Admin Password"><button type="button" class="password-toggle" onclick="togglePassword('adminPassword', this)"><i class="fas fa-eye"></i></button></div></div><button class="btn btn-admin" onclick="adminLogin()" style="width:100%;margin-top:10px">Login</button></div></div>
 
-        <!-- Admin Tab -->
-        <div class="tab-content" id="admin-tab">
-            <h2 class="section-title">Admin Panel</h2>
-            <div id="adminPanel">
-                <div class="admin-controls">
-                    <div class="admin-mode-indicator"><i class="fas fa-user-shield"></i> Admin Mode</div>
-                    <button class="btn btn-danger" onclick="exitAdminMode()">Exit Admin Mode</button>
-                </div>
-                <div class="admin-stats" id="adminStats">
-                    <div class="stat-box"><div class="stat-number" id="statUsers">0</div><div>Total Users</div></div>
-                    <div class="stat-box"><div class="stat-number" id="statPremium">0</div><div>Premium Users</div></div>
-                    <div class="stat-box"><div class="stat-number" id="statJobs">0</div><div>Total Jobs</div></div>
-                    <div class="stat-box"><div class="stat-number" id="statWorkers">0</div><div>Total Workers</div></div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div id="premiumRequestModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('premiumRequestModal')">&times;</span><h2><i class="fas fa-crown" style="color:var(--premium)"></i> Request Premium</h2><div style="background:#e8f4fc;padding:15px;border-radius:10px;margin-bottom:20px"><p><strong>Pay KES 150 ($1 USD) to M-Pesa:</strong></p><p style="font-size:1.5rem;font-weight:700;color:var(--success)">+254112168732</p><p style="font-size:0.9rem;color:#666;">After payment, fill in your details below.</p></div><div class="form-group"><label>Your Phone Number</label><input type="tel" id="premiumRequestPhone" placeholder="+254112168732" class="form-group" style="width:100%;"></div><div class="form-group"><label>M-Pesa Transaction Code (Optional)</label><input type="text" id="premiumRequestTransaction" placeholder="e.g., QWERTY123" class="form-group" style="width:100%;"></div><button class="btn btn-premium" onclick="submitPremiumRequest()" style="width:100%;"><i class="fas fa-paper-plane"></i> Submit Request</button><p style="margin-top:10px;font-size:0.8rem;text-align:center;color:#666;"><i class="fas fa-shield-alt"></i> Admin will verify and activate within 24 hours</p></div></div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div>
-                    <h4>BOSS & WATU WA MKONO</h4>
-                    <p>Direct connection platform for employers and workers in Kenya.</p>
-                    <p><i class="fas fa-phone"></i> +254112168732</p>
-                    <p><i class="fas fa-envelope"></i> safarisoftwares@gmail.com</p>
-                </div>
-                <div>
-                    <h4>Quick Links</h4>
-                    <ul style="list-style: none;">
-                        <li><a href="#" onclick="showTab('jobs')">Find Jobs</a></li>
-                        <li><a href="#" onclick="showTab('workers')">Find Workers</a></li>
-                        <li><a href="#" onclick="showTab('premium')">Go Premium</a></li>
-                        <li><a href="#" onclick="showTab('privacy')">Privacy Policy</a></li>
-                        <li><a href="#" onclick="showTab('terms')">Terms of Service</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Safety Tips</h4>
-                    <ul style="list-style: none;">
-                        <li>✓ Meet in public places</li>
-                        <li>✓ Verify identities before hiring</li>
-                        <li>✓ Agree on terms upfront</li>
-                        <li>✓ Report suspicious activity</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2026 Safari Softwares. All rights reserved.</p>
-                <p class="developer-credit">Developed by <strong>Safari Softwares</strong> | Contact: safarisoftwares@gmail.com | +254112168732</p>
-            </div>
-        </div>
-    </footer>
+<div id="addUserModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('addUserModal')">&times;</span><h3>Add New User</h3><div class="form-group"><label>Phone Number</label><input type="tel" id="newUserPhone" placeholder="+254112168732"></div><div class="form-group"><label>Full Name</label><input type="text" id="newUserName"></div><div class="form-group"><label>User Type</label><select id="newUserType"><option>employer</option><option>worker</option><option>both</option></select></div><div class="form-group"><label>Password</label><div class="password-wrapper"><input type="password" id="newUserPassword"><button type="button" class="password-toggle" onclick="togglePassword('newUserPassword', this)"><i class="fas fa-eye"></i></button></div></div><div class="form-group"><label>Premium Status</label><select id="newUserPremium"><option value="0">Free User</option><option value="1">Premium User</option></select></div><button class="btn btn-success" onclick="addNewUser()">Add User</button></div></div>
 
-    <!-- Login Modal -->
-    <div class="modal" id="loginModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
-            <h2>Sign In / Sign Up</h2>
-            <form id="loginFormModal">
-                <div class="form-group"><label>Phone Number</label><input type="tel" id="modalLoginPhone" placeholder="+254112168732" required></div>
-                <div class="form-group"><label>Password</label><input type="password" id="modalLoginPassword" required></div>
-                <button type="submit" class="btn btn-primary" style="width:100%">Sign In</button>
-            </form>
-            <hr style="margin: 20px 0;">
-            <h3>Create New Account</h3>
-            <form id="registerFormModal">
-                <div class="form-group"><label>Full Name</label><input type="text" id="modalRegName" required></div>
-                <div class="form-group"><label>Phone Number</label><input type="tel" id="modalRegPhone" placeholder="+254112168732" required></div>
-                <div class="form-group"><label>Password</label><input type="password" id="modalRegPassword" placeholder="Minimum 6 characters" required></div>
-                <div class="form-group"><label>I am a</label><select id="modalRegType"><option>employer</option><option>worker</option><option>both</option></select></div>
-                <button type="submit" class="btn btn-success" style="width:100%">Sign Up</button>
-            </form>
-            <p style="margin-top: 15px; font-size: 0.8rem; text-align: center;">By signing up, you agree to our <a href="#" onclick="showTab('terms')">Terms of Service</a> and <a href="#" onclick="showTab('privacy')">Privacy Policy</a></p>
-        </div>
-    </div>
+<div id="manualPremiumModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('manualPremiumModal')">&times;</span><h3>Activate Premium Manually</h3><div class="form-group"><label>User Phone Number</label><input type="tel" id="manualPremiumPhone" placeholder="+254112168732"></div><div class="form-group"><label>Duration</label><select id="manualPremiumDuration"><option value="1">1 Year</option><option value="2">2 Years</option><option value="5">5 Years</option></select></div><div class="form-group"><label>Payment Method</label><select id="manualPaymentMethod"><option>M-Pesa</option><option>Cash</option><option>Free/Complimentary</option></select></div><button class="btn btn-premium" onclick="activateManualPremium()">Activate Premium</button></div></div>
+<script>
+// ============ DATA STORAGE ============
+let currentUser = null;
+let authToken = localStorage.getItem('token');
+let adminLoggedIn = false;
+let currentFilter = 'All';
 
-    <!-- Admin Login Modal -->
-    <div class="modal" id="adminLoginModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('adminLoginModal')">&times;</span>
-            <h2>Admin Login</h2>
-            <input type="password" id="adminPassword" placeholder="Admin Password" class="form-group" style="width:100%">
-            <button class="btn btn-admin" onclick="adminLogin()" style="width:100%; margin-top:10px">Login</button>
-        </div>
-    </div>
+function generateId() { return Date.now().toString() + Math.random().toString(36).substr(2, 6); }
+function hashPassword(pwd) { return btoa(pwd + 'boss-salt-2024'); }
+function verifyPassword(pwd, hash) { return hashPassword(pwd) === hash; }
 
-    <!-- Premium Modal -->
-    <div class="modal" id="premiumActivationModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('premiumActivationModal')">&times;</span>
-            <h2>Activate Premium</h2>
-            <p>Pay <strong>KES 150 ($1 USD)</strong> to M-Pesa: <strong>+254112168732</strong></p>
-            <div class="form-group"><label>Your Phone Number</label><input type="tel" id="premiumPhone" placeholder="+254112168732"></div>
-            <button class="btn btn-premium" onclick="confirmPremiumActivation()" style="width:100%">Activate Premium ($1/year)</button>
-            <p style="margin-top: 10px; font-size: 0.8rem;">After M-Pesa payment, enter your number and click Activate.</p>
-        </div>
-    </div>
+function initData() {
+    if (!localStorage.getItem('bossUsers')) localStorage.setItem('bossUsers', JSON.stringify([]));
+    if (!localStorage.getItem('bossJobs')) localStorage.setItem('bossJobs', JSON.stringify([]));
+    if (!localStorage.getItem('bossWorkers')) localStorage.setItem('bossWorkers', JSON.stringify([]));
+    if (!localStorage.getItem('bossPremium')) localStorage.setItem('bossPremium', JSON.stringify([]));
+    if (!localStorage.getItem('bossReports')) localStorage.setItem('bossReports', JSON.stringify([]));
+    if (!localStorage.getItem('bossPremiumRequests')) localStorage.setItem('bossPremiumRequests', JSON.stringify([]));
+    if (!localStorage.getItem('visitorJobViews')) localStorage.setItem('visitorJobViews', '0');
+    if (!localStorage.getItem('visitorWorkerViews')) localStorage.setItem('visitorWorkerViews', '0');
+    if (!localStorage.getItem('visitorLastReset')) localStorage.setItem('visitorLastReset', Date.now().toString());
+}
+initData();
 
-    <script>
-        const API_URL = '';
-        let currentUser = null;
-        let authToken = localStorage.getItem('token');
-        let isAdmin = false;
-        let adminToken = null;
-        let currentFilter = 'All';
-        
-        // Visitor tracking
-        let visitorData = {
-            jobViews: parseInt(localStorage.getItem('visitorJobViews') || 0),
-            workerViews: parseInt(localStorage.getItem('visitorWorkerViews') || 0),
-            lastReset: localStorage.getItem('visitorLastReset') || Date.now(),
-            maxViews: 5
-        };
-        
-        function resetVisitorIfNeeded() {
-            const now = Date.now();
-            const hoursSinceReset = (now - visitorData.lastReset) / (1000 * 60 * 60);
-            if (hoursSinceReset >= 24) {
-                visitorData.jobViews = 0;
-                visitorData.workerViews = 0;
-                visitorData.lastReset = now;
-                localStorage.setItem('visitorJobViews', 0);
-                localStorage.setItem('visitorWorkerViews', 0);
-                localStorage.setItem('visitorLastReset', now);
-            }
-        }
-        
-        function canViewJob() {
-            if (currentUser) return true;
-            resetVisitorIfNeeded();
-            return visitorData.jobViews < visitorData.maxViews;
-        }
-        
-        function canViewWorker() {
-            if (currentUser) return true;
-            resetVisitorIfNeeded();
-            return visitorData.workerViews < visitorData.maxViews;
-        }
-        
-        function incrementJobView() {
-            if (!currentUser && canViewJob()) {
-                visitorData.jobViews++;
-                localStorage.setItem('visitorJobViews', visitorData.jobViews);
-                updateUI();
-            }
-        }
-        
-        function incrementWorkerView() {
-            if (!currentUser && canViewWorker()) {
-                visitorData.workerViews++;
-                localStorage.setItem('visitorWorkerViews', visitorData.workerViews);
-                updateUI();
-            }
-        }
-        
-        async function apiCall(endpoint, method = 'GET', data = null, isAdminCall = false) {
-            const headers = { 'Content-Type': 'application/json' };
-            if (authToken && !isAdminCall) headers['Authorization'] = `Bearer ${authToken}`;
-            if (isAdminCall && adminToken) headers['X-Admin-Token'] = adminToken;
-            
-            const options = { method, headers };
-            if (data) options.body = JSON.stringify(data);
-            
-            const response = await fetch(`${API_URL}/api${endpoint}`, options);
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Request failed');
-            return result;
-        }
-        
-        async function login(phone, password) {
-            try {
-                const result = await apiCall('/auth/login', 'POST', { phone, password });
-                authToken = result.token;
-                localStorage.setItem('token', authToken);
-                currentUser = result.user;
-                
-                // Clear form fields
-                document.getElementById('modalLoginPhone').value = '';
-                document.getElementById('modalLoginPassword').value = '';
-                document.getElementById('loginJobPhone').value = '';
-                document.getElementById('loginJobPassword').value = '';
-                document.getElementById('loginWorkerPhone').value = '';
-                document.getElementById('loginWorkerPassword').value = '';
-                
-                updateUI();
-                closeModal('loginModal');
-                showNotification(`Welcome back, ${currentUser.name}!`);
-                return true;
-            } catch (error) {
-                showNotification(error.message, 'error');
-                return false;
-            }
-        }
-        
-        async function register(name, phone, password, userType) {
-            try {
-                const result = await apiCall('/auth/register', 'POST', { name, phone, password, user_type: userType });
-                authToken = result.token;
-                localStorage.setItem('token', authToken);
-                currentUser = result.user;
-                
-                // Clear form fields
-                document.getElementById('modalRegName').value = '';
-                document.getElementById('modalRegPhone').value = '';
-                document.getElementById('modalRegPassword').value = '';
-                document.getElementById('registerJobPhone').value = '';
-                document.getElementById('registerJobName').value = '';
-                document.getElementById('registerJobPassword').value = '';
-                document.getElementById('registerWorkerPhone').value = '';
-                document.getElementById('registerWorkerName').value = '';
-                document.getElementById('registerWorkerPassword').value = '';
-                
-                updateUI();
-                closeModal('loginModal');
-                showNotification(`Registration successful! Welcome ${name}!`);
-                return true;
-            } catch (error) {
-                showNotification(error.message, 'error');
-                return false;
-            }
-        }
-        
-        function logout() {
-            authToken = null;
-            currentUser = null;
-            localStorage.removeItem('token');
-            isAdmin = false;
-            adminToken = null;
-            localStorage.removeItem('adminToken');
-            updateUI();
-            showTab('jobs');
-            showNotification('Logged out successfully');
-        }
-        
-        async function adminLogin() {
-            const password = document.getElementById('adminPassword').value;
-            try {
-                const result = await apiCall('/auth/admin/login', 'POST', { username: 'admin', password });
-                adminToken = result.admin_token;
-                isAdmin = true;
-                localStorage.setItem('adminToken', adminToken);
-                document.querySelectorAll('.admin-only-tab').forEach(tab => tab.style.display = 'inline-block');
-                showTab('admin');
-                closeModal('adminLoginModal');
-                document.getElementById('adminPassword').value = '';
-                loadAdminStats();
-                showNotification('Admin login successful!');
-            } catch (error) {
-                showNotification('Invalid admin password', 'error');
-            }
-        }
-        
-        function exitAdminMode() {
-            isAdmin = false;
-            adminToken = null;
-            localStorage.removeItem('adminToken');
-            document.querySelectorAll('.admin-only-tab').forEach(tab => tab.style.display = 'none');
-            showTab('jobs');
-            showNotification('Admin mode exited');
-        }
-        
-        async function loadAdminStats() {
-            if (!isAdmin) return;
-            try {
-                const result = await apiCall('/admin/stats', 'GET', null, true);
-                document.getElementById('statUsers').textContent = result.stats.total_users;
-                document.getElementById('statPremium').textContent = result.stats.premium_users;
-                document.getElementById('statJobs').textContent = result.stats.total_jobs;
-                document.getElementById('statWorkers').textContent = result.stats.total_workers;
-            } catch (error) {
-                console.error('Error loading stats:', error);
-            }
-        }
-        
-        async function loadJobs() {
-            if (!canViewJob()) {
-                document.getElementById('jobListings').innerHTML = '<div style="text-align:center;padding:40px">⚠️ You\'ve reached your daily limit. Login or upgrade to premium!</div>';
-                return;
-            }
-            
-            try {
-                let url = '/jobs';
-                if (currentFilter !== 'All') url += `?category=${currentFilter}`;
-                const result = await apiCall(url, 'GET');
-                incrementJobView();
-                
-                const container = document.getElementById('jobListings');
-                if (!result.jobs || result.jobs.length === 0) {
-                    container.innerHTML = '<div style="text-align:center;padding:40px">No jobs available. Be the first to post!</div>';
-                    return;
-                }
-                
-                let filteredJobs = result.jobs;
-                if (currentFilter !== 'All') {
-                    filteredJobs = result.jobs.filter(job => job.category === currentFilter);
-                }
-                
-                if (filteredJobs.length === 0) {
-                    container.innerHTML = `<div style="text-align:center;padding:40px">No ${currentFilter} jobs available. Try another category!</div>`;
-                    return;
-                }
-                
-                container.innerHTML = filteredJobs.map(job => `
-                    <div class="job-card">
-                        <div class="job-header">
-                            <h3>${escapeHtml(job.title)}</h3>
-                            <p>${escapeHtml(job.company)}</p>
-                            <div class="vacancy-badge">${job.vacancies} vacancy(ies)</div>
-                        </div>
-                        <div class="job-body">
-                            <div class="detail-row"><span class="detail-label">📍 Location:</span> ${escapeHtml(job.location)}</div>
-                            <div class="detail-row"><span class="detail-label">💰 Payment:</span> ${escapeHtml(job.pay)}</div>
-                            <div class="detail-row"><span class="detail-label">👤 Gender:</span> ${job.gender}</div>
-                            <div class="detail-row"><span class="detail-label">📂 Category:</span> ${job.category}</div>
-                            <p style="margin-top:10px"><strong>Description:</strong> ${escapeHtml(job.description?.substring(0, 150) || '')}${job.description?.length > 150 ? '...' : ''}</p>
-                        </div>
-                        <div class="job-footer">
-                            <small>Valid until: ${new Date(job.valid_until).toLocaleDateString()}</small>
-                            <button class="contact-btn" onclick="contactJob('${job.id}', '${escapeHtml(job.company)}', '${escapeHtml(job.title)}')">📞 Contact</button>
-                        </div>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('Error loading jobs:', error);
-            }
-        }
-        
-        async function loadWorkers() {
-            if (!canViewWorker()) {
-                document.getElementById('workerListings').innerHTML = '<div style="text-align:center;padding:40px">⚠️ You\'ve reached your daily limit. Login or upgrade to premium!</div>';
-                return;
-            }
-            
-            try {
-                const result = await apiCall('/workers', 'GET');
-                incrementWorkerView();
-                
-                const container = document.getElementById('workerListings');
-                if (!result.workers || result.workers.length === 0) {
-                    container.innerHTML = '<div style="text-align:center;padding:40px">No workers available. Be the first to post!</div>';
-                    return;
-                }
-                
-                container.innerHTML = result.workers.map(worker => `
-                    <div class="worker-card">
-                        <div class="worker-header">
-                            <h3>${escapeHtml(worker.name)}</h3>
-                            <p>${worker.gender}</p>
-                        </div>
-                        <div class="worker-body">
-                            <div class="detail-row"><span class="detail-label">📍 Location:</span> ${escapeHtml(worker.location)}</div>
-                            <div class="detail-row"><span class="detail-label">⏰ Available:</span> ${worker.available_from} - ${worker.available_to}</div>
-                            ${worker.description ? `<div class="detail-row"><span class="detail-label">📝 Info:</span> ${escapeHtml(worker.description)}</div>` : ''}
-                        </div>
-                        <div class="worker-footer">
-                            <small>Active until: ${new Date(worker.valid_until).toLocaleDateString()}</small>
-                            <button class="contact-btn" onclick="contactWorker('${worker.id}', '${escapeHtml(worker.name)}')">📞 Contact</button>
-                        </div>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('Error loading workers:', error);
-            }
-        }
-        
-        async function postJob(jobData) {
-            if (!currentUser) { showNotification('Please login first', 'error'); showLoginModal(); return false; }
-            try {
-                await apiCall('/jobs', 'POST', jobData);
-                showNotification('Job posted successfully!');
-                showTab('jobs');
-                loadJobs();
-                document.getElementById('postJobForm').reset();
-                return true;
-            } catch (error) {
-                showNotification(error.message, 'error');
-                return false;
-            }
-        }
-        
-        async function postWorker(workerData) {
-            if (!currentUser) { showNotification('Please login first', 'error'); showLoginModal(); return false; }
-            try {
-                await apiCall('/workers', 'POST', workerData);
-                showNotification('Availability posted successfully!');
-                showTab('workers');
-                loadWorkers();
-                document.getElementById('postWorkerForm').reset();
-                return true;
-            } catch (error) {
-                showNotification(error.message, 'error');
-                return false;
-            }
-        }
-        
-        async function contactJob(jobId, company, title) {
-            if (!currentUser) { showNotification('Please login to contact', 'error'); showLoginModal(); return; }
-            try {
-                const result = await apiCall(`/jobs/${jobId}/contact`, 'POST');
-                showNotification(`📞 Contact ${company}: ${result.contact_phone}\nAbout: ${title}`);
-            } catch (error) {
-                showNotification(error.message, 'error');
-            }
-        }
-        
-        async function contactWorker(workerId, name) {
-            if (!currentUser) { showNotification('Please login to contact', 'error'); showLoginModal(); return; }
-            try {
-                const result = await apiCall(`/workers/${workerId}/contact`, 'POST');
-                showNotification(`📞 Contact ${name}: ${result.contact_phone}\nAvailable: ${result.availability}`);
-            } catch (error) {
-                showNotification(error.message, 'error');
-            }
-        }
-        
-        async function activatePremium() {
-            if (!currentUser) { showNotification('Please login first', 'error'); showLoginModal(); return; }
-            document.getElementById('premiumActivationModal').style.display = 'flex';
-        }
-        
-        async function confirmPremiumActivation() {
-            const phone = document.getElementById('premiumPhone').value;
-            if (!phone) { showNotification('Enter phone number', 'error'); return; }
-            try {
-                await apiCall('/premium/activate', 'POST', { phone });
-                showNotification('Premium activated! Unlimited access for 1 year!');
-                closeModal('premiumActivationModal');
-                document.getElementById('premiumPhone').value = '';
-                if (currentUser && currentUser.phone === phone) currentUser.is_premium = true;
-                updateUI();
-            } catch (error) {
-                showNotification(error.message, 'error');
-            }
-        }
-        
-        function filterJobs(category) {
-            currentFilter = category;
-            if (category === 'All') {
-                document.getElementById('filterStatusIndicator').style.display = 'none';
-            } else {
-                document.getElementById('filterStatusIndicator').style.display = 'flex';
-                document.getElementById('currentFilterText').textContent = category;
-            }
-            loadJobs();
-        }
-        
-        function clearJobFilter() {
-            filterJobs('All');
-        }
-        
-        function updateUI() {
-            resetVisitorIfNeeded();
-            
-            const userStatus = document.getElementById('userStatusIndicator');
-            const userBadge = document.getElementById('userStatusBadge');
-            const userText = document.getElementById('userStatusText');
-            const jobRemaining = document.getElementById('jobViewsRemaining');
-            const workerRemaining = document.getElementById('workerViewsRemaining');
-            const logoutBtn = document.getElementById('logoutStatusBtn');
-            const visitorWelcome = document.getElementById('visitorWelcome');
-            
-            if (currentUser) {
-                userStatus.style.display = 'flex';
-                if (currentUser.is_premium) {
-                    userBadge.className = 'premium-badge';
-                    userBadge.innerHTML = '<i class="fas fa-crown"></i> Premium Member';
-                    jobRemaining.textContent = 'Jobs: Unlimited';
-                    workerRemaining.textContent = 'Workers: Unlimited';
-                } else {
-                    userBadge.className = 'free-badge';
-                    userBadge.innerHTML = '<i class="fas fa-user-check"></i> Free User';
-                    jobRemaining.textContent = `Jobs: ${10 - (currentUser.job_views || 0)}/10`;
-                    workerRemaining.textContent = `Workers: ${10 - (currentUser.worker_contacts || 0)}/10`;
-                }
-                userText.textContent = `Welcome, ${currentUser.name}`;
-                logoutBtn.style.display = 'inline-block';
-                visitorWelcome.classList.remove('show');
-            } else {
-                userStatus.style.display = 'flex';
-                userBadge.className = 'visitor-badge';
-                userBadge.innerHTML = '<i class="fas fa-user-clock"></i> Visitor';
-                userText.textContent = 'Browsing as visitor';
-                jobRemaining.textContent = `Jobs: ${visitorData.maxViews - visitorData.jobViews}/${visitorData.maxViews}`;
-                workerRemaining.textContent = `Workers: ${visitorData.maxViews - visitorData.workerViews}/${visitorData.maxViews}`;
-                logoutBtn.style.display = 'none';
-                
-                if (visitorData.jobViews < visitorData.maxViews || visitorData.workerViews < visitorData.maxViews) {
-                    visitorWelcome.classList.add('show');
-                } else {
-                    visitorWelcome.classList.remove('show');
-                }
-            }
-        }
-        
-        function showTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.getElementById(`${tabId}-tab`).classList.add('active');
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
-            
-            if (tabId === 'jobs') loadJobs();
-            if (tabId === 'workers') loadWorkers();
-            if (tabId === 'admin' && isAdmin) loadAdminStats();
-        }
-        
-        function showLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
-        function showAdminLoginModal() { document.getElementById('adminLoginModal').style.display = 'flex'; }
-        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
-        
-        function showNotification(message, type = 'success') {
-            const notification = document.createElement('div');
-            notification.style.cssText = `position:fixed;top:20px;right:20px;padding:15px 20px;background:${type === 'success' ? '#27ae60' : '#e74c3c'};color:white;border-radius:5px;z-index:10000;animation:slideIn 0.3s`;
-            notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
-            document.body.appendChild(notification);
-            setTimeout(() => notification.remove(), 3000);
-        }
-        
-        function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, function(m) { return m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'; }); }
-        
-        // Event handlers
-        document.getElementById('postJobForm')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await postJob({
-                company: document.getElementById('companyName').value,
-                title: document.getElementById('jobTitle').value,
-                location: document.getElementById('jobLocation').value,
-                vacancies: document.getElementById('vacancies').value,
-                pay: document.getElementById('jobPay').value,
-                gender: document.getElementById('jobGender').value,
-                category: document.getElementById('jobCategory').value,
-                description: document.getElementById('jobDescription').value
-            });
-        });
-        
-        document.getElementById('postWorkerForm')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await postWorker({
-                name: document.getElementById('workerName').value,
-                gender: document.getElementById('workerGender').value,
-                location: document.getElementById('workerLocation').value,
-                available_from: document.getElementById('availableFrom').value,
-                available_to: document.getElementById('availableTo').value,
-                description: document.getElementById('workerDescription').value
-            });
-        });
-        
-        document.getElementById('loginFormModal')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await login(document.getElementById('modalLoginPhone').value, document.getElementById('modalLoginPassword').value);
-        });
-        
-        document.getElementById('registerFormModal')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await register(document.getElementById('modalRegName').value, document.getElementById('modalRegPhone').value, document.getElementById('modalRegPassword').value, document.getElementById('modalRegType').value);
-        });
-        
-        async function loginForJobPosting() {
-            const phone = document.getElementById('loginJobPhone').value;
-            const password = document.getElementById('loginJobPassword').value;
-            if (await login(phone, password)) {
-                document.getElementById('jobRegistrationPanel').style.display = 'none';
-                document.getElementById('postJobForm').style.display = 'block';
-                document.getElementById('registeredJobPhoneDisplay').textContent = phone;
-                document.getElementById('loginJobPhone').value = '';
-                document.getElementById('loginJobPassword').value = '';
-            }
-        }
-        
-        async function registerForJobPosting() {
-            const phone = document.getElementById('registerJobPhone').value;
-            const name = document.getElementById('registerJobName').value;
-            const password = document.getElementById('registerJobPassword').value;
-            if (await register(name, phone, password, 'employer')) {
-                document.getElementById('jobRegistrationPanel').style.display = 'none';
-                document.getElementById('postJobForm').style.display = 'block';
-                document.getElementById('registeredJobPhoneDisplay').textContent = phone;
-                document.getElementById('companyName').value = name;
-                document.getElementById('registerJobPhone').value = '';
-                document.getElementById('registerJobName').value = '';
-                document.getElementById('registerJobPassword').value = '';
-            }
-        }
-        
-        async function loginForWorkerPosting() {
-            const phone = document.getElementById('loginWorkerPhone').value;
-            const password = document.getElementById('loginWorkerPassword').value;
-            if (await login(phone, password)) {
-                document.getElementById('workerRegistrationPanel').style.display = 'none';
-                document.getElementById('postWorkerForm').style.display = 'block';
-                document.getElementById('registeredWorkerPhoneDisplay').textContent = phone;
-                document.getElementById('loginWorkerPhone').value = '';
-                document.getElementById('loginWorkerPassword').value = '';
-            }
-        }
-        
-        async function registerForWorkerPosting() {
-            const phone = document.getElementById('registerWorkerPhone').value;
-            const name = document.getElementById('registerWorkerName').value;
-            const password = document.getElementById('registerWorkerPassword').value;
-            if (await register(name, phone, password, 'worker')) {
-                document.getElementById('workerRegistrationPanel').style.display = 'none';
-                document.getElementById('postWorkerForm').style.display = 'block';
-                document.getElementById('registeredWorkerPhoneDisplay').textContent = phone;
-                document.getElementById('workerName').value = name;
-                document.getElementById('registerWorkerPhone').value = '';
-                document.getElementById('registerWorkerName').value = '';
-                document.getElementById('registerWorkerPassword').value = '';
-            }
-        }
-        
-        // Initialize
-        window.onclick = (event) => { if (event.target.classList.contains('modal')) event.target.style.display = 'none'; };
-        
-        if (authToken) {
-            apiCall('/auth/me', 'GET').then(result => { currentUser = result.user; updateUI(); }).catch(() => { authToken = null; localStorage.removeItem('token'); updateUI(); });
-        }
-        if (localStorage.getItem('adminToken')) { adminToken = localStorage.getItem('adminToken'); isAdmin = true; document.querySelectorAll('.admin-only-tab').forEach(tab => tab.style.display = 'inline-block'); }
-        
+// ============ AUTHENTICATION ============
+function register(name, phone, password, userType) {
+    const users = JSON.parse(localStorage.getItem('bossUsers'));
+    if (users.find(u => u.phone === phone)) return { success: false, error: 'User already exists' };
+    const newUser = {
+        id: generateId(), name, phone, userType,
+        passwordHash: hashPassword(password),
+        createdAt: new Date().toISOString(),
+        isPremium: false, jobViews: 0, workerContacts: 0, postsToday: 0, lastPostDate: null
+    };
+    users.push(newUser);
+    localStorage.setItem('bossUsers', JSON.stringify(users));
+    return { success: true, user: newUser };
+}
+
+function login(phone, password) {
+    const users = JSON.parse(localStorage.getItem('bossUsers'));
+    const user = users.find(u => u.phone === phone);
+    if (!user) return { success: false, error: 'User not found' };
+    if (!verifyPassword(password, user.passwordHash)) return { success: false, error: 'Invalid password' };
+    return { success: true, user };
+}
+
+// ============ VISITOR TRACKING ============
+function resetVisitorIfNeeded() {
+    const now = Date.now();
+    const lastReset = parseInt(localStorage.getItem('visitorLastReset'));
+    const hoursSinceReset = (now - lastReset) / (1000 * 60 * 60);
+    if (hoursSinceReset >= 24) {
+        localStorage.setItem('visitorJobViews', '0');
+        localStorage.setItem('visitorWorkerViews', '0');
+        localStorage.setItem('visitorLastReset', now.toString());
+    }
+}
+
+function canViewJob() {
+    if (currentUser) return true;
+    resetVisitorIfNeeded();
+    return parseInt(localStorage.getItem('visitorJobViews')) < 5;
+}
+
+function canViewWorker() {
+    if (currentUser) return true;
+    resetVisitorIfNeeded();
+    return parseInt(localStorage.getItem('visitorWorkerViews')) < 5;
+}
+
+function incrementJobView() {
+    if (!currentUser && canViewJob()) {
+        let views = parseInt(localStorage.getItem('visitorJobViews'));
+        localStorage.setItem('visitorJobViews', (views + 1).toString());
         updateUI();
-        loadJobs();
-        loadWorkers();
+    }
+}
+
+function incrementWorkerView() {
+    if (!currentUser && canViewWorker()) {
+        let views = parseInt(localStorage.getItem('visitorWorkerViews'));
+        localStorage.setItem('visitorWorkerViews', (views + 1).toString());
+        updateUI();
+    }
+}
+
+// ============ PASSWORD TOGGLE ============
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+    const icon = button.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+    }
+}
+
+// ============ UI FUNCTIONS ============
+function updateUI() {
+    const token = localStorage.getItem('token');
+    if (token) {
+        const users = JSON.parse(localStorage.getItem('bossUsers'));
+        currentUser = users.find(u => u.id === token) || null;
+    }
+    
+    resetVisitorIfNeeded();
+    const userStatus = document.getElementById('userStatusIndicator');
+    const userBadge = document.getElementById('userStatusBadge');
+    const userText = document.getElementById('userStatusText');
+    const jobRemaining = document.getElementById('jobViewsRemaining');
+    const workerRemaining = document.getElementById('workerViewsRemaining');
+    const logoutBtn = document.getElementById('logoutStatusBtn');
+    const visitorWelcome = document.getElementById('visitorWelcome');
+    const resetTimeSpan = document.getElementById('visitorResetTime');
+    
+    if (resetTimeSpan) {
+        const lastReset = parseInt(localStorage.getItem('visitorLastReset'));
+        const hoursLeft = 24 - ((Date.now() - lastReset) / (1000 * 60 * 60));
+        resetTimeSpan.textContent = Math.max(1, Math.ceil(hoursLeft)).toString();
+    }
+    
+    if (currentUser) {
+        userStatus.style.display = 'flex';
+        const premium = JSON.parse(localStorage.getItem('bossPremium'));
+        const isPremium = premium.some(p => p.phone === currentUser.phone && new Date(p.expiryDate) > new Date());
+        if (isPremium) {
+            userBadge.className = 'premium-badge';
+            userBadge.innerHTML = '<i class="fas fa-crown"></i> Premium Member';
+            jobRemaining.textContent = 'Jobs: Unlimited';
+            workerRemaining.textContent = 'Workers: Unlimited';
+        } else {
+            userBadge.className = 'free-badge';
+            userBadge.innerHTML = '<i class="fas fa-user-check"></i> Free User';
+            jobRemaining.textContent = `Jobs: ${10 - (currentUser.jobViews || 0)}/10`;
+            workerRemaining.textContent = `Workers: ${10 - (currentUser.workerContacts || 0)}/10`;
+        }
+        userText.textContent = `Welcome, ${currentUser.name}`;
+        logoutBtn.style.display = 'inline-block';
+        visitorWelcome.classList.remove('show');
+        document.getElementById('headerActions').innerHTML = '';
+    } else {
+        userStatus.style.display = 'flex';
+        userBadge.className = 'visitor-badge';
+        userBadge.innerHTML = '<i class="fas fa-user-clock"></i> Visitor';
+        userText.textContent = 'Browsing as visitor';
+        let jobViews = parseInt(localStorage.getItem('visitorJobViews'));
+        let workerViews = parseInt(localStorage.getItem('visitorWorkerViews'));
+        jobRemaining.textContent = `Jobs: ${5 - jobViews}/5`;
+        workerRemaining.textContent = `Workers: ${5 - workerViews}/5`;
+        logoutBtn.style.display = 'none';
+        if (jobViews < 5 || workerViews < 5) visitorWelcome.classList.add('show');
+        else visitorWelcome.classList.remove('show');
+        document.getElementById('headerActions').innerHTML = '';
+    }
+}
+
+function logout() { localStorage.removeItem('token'); currentUser = null; updateUI(); showTab('jobs'); showNotification('Logged out successfully'); }
+
+function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.getElementById(`${tabId}-tab`).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+    if (tabId === 'jobs') loadJobs();
+    if (tabId === 'workers') loadWorkers();
+    if (tabId === 'admin' && adminLoggedIn) loadAdminStats();
+}
+
+function showLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+function showAdminLoginModal() { document.getElementById('adminLoginModal').style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function showNotification(msg, type = 'success') {
+    const notif = document.createElement('div');
+    notif.style.cssText = `position:fixed;top:20px;right:20px;padding:15px 20px;background:${type === 'success' ? '#27ae60' : '#e74c3c'};color:white;border-radius:5px;z-index:10000;animation:slideIn 0.3s`;
+    notif.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${msg}`;
+    document.body.appendChild(notif);
+    setTimeout(() => notif.remove(), 3000);
+}
+
+function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'); }
+
+function showPrivacyPolicy() {
+    alert("🔒 PRIVACY POLICY\n\nBOSS & WATU WA MKONO Privacy Policy\n\n1. Information Collection: We collect name, phone number, job/worker listings, and communications.\n\n2. Use of Information: To connect employers with workers, process payments, improve platform.\n\n3. Data Security: Encryption, secure password hashing, HTTPS. No method is 100% secure.\n\n4. Your Rights: Access, update, or delete your data. Contact safarisoftwares@gmail.com\n\n5. Data Retention: We retain data as long as your account is active.\n\n6. Contact: safarisoftwares@gmail.com | +254112168732");
+}
+
+function showTermsOfService() {
+    alert("⚖️ TERMS OF SERVICE\n\nBOSS & WATU WA MKONO Terms of Service\n\n1. Acceptance: Using this platform means you agree to these terms.\n\n2. User Conduct: No false listings, no harassment, no illegal content.\n\n3. Premium Subscriptions: $1/year via M-Pesa. Non-refundable.\n\n4. Disclaimer: Platform provided 'AS IS'. We are not responsible for user interactions.\n\n5. Dispute Resolution: Arbitration in Nairobi, Kenya.\n\n6. Governing Law: Laws of Kenya.\n\n7. Contact: safarisoftwares@gmail.com | +254112168732");
+}
+
+// ============ JOB FUNCTIONS ============
+function loadJobs() {
+    if (!canViewJob()) {
+        document.getElementById('jobListings').innerHTML = '<div style="text-align:center;padding:40px">⚠️ You\'ve reached your daily limit. Login or upgrade to premium!</div>';
+        return;
+    }
+    let jobs = JSON.parse(localStorage.getItem('bossJobs'));
+    let filtered = currentFilter === 'All' ? jobs : jobs.filter(j => j.category === currentFilter);
+    const container = document.getElementById('jobListings');
+    if (!filtered.length) { container.innerHTML = '<div style="text-align:center;padding:40px">No jobs available. Be the first to post!</div>'; return; }
+    incrementJobView();
+    container.innerHTML = filtered.map(job => `<div class="job-card"><div class="job-header"><h3>${escapeHtml(job.title)}</h3><p>${escapeHtml(job.company)}</p><div class="vacancy-badge">${job.vacancies} vacancy(ies)</div></div><div class="job-body"><div class="detail-row"><span class="detail-label">📍 Location:</span> ${escapeHtml(job.location)}</div><div class="detail-row"><span class="detail-label">💰 Payment:</span> ${escapeHtml(job.pay)}</div><div class="detail-row"><span class="detail-label">👤 Gender:</span> ${job.gender}</div><div class="detail-row"><span class="detail-label">📂 Category:</span> ${job.category}</div><p><strong>Description:</strong> ${escapeHtml(job.description.substring(0,150))}${job.description.length>150?'...':''}</p></div><div class="job-footer"><small>Valid until: ${new Date(job.validUntil).toLocaleDateString()}</small><button class="contact-btn" onclick="contactJob('${job.id}','${escapeHtml(job.company)}','${escapeHtml(job.title)}')">📞 Contact</button></div></div>`).join('');
+}
+
+function postJob(data) {
+    if (!currentUser) { showNotification('Please login first', 'error'); showLoginModal(); return false; }
+    const jobs = JSON.parse(localStorage.getItem('bossJobs'));
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const isPremium = premium.some(p => p.phone === currentUser.phone && new Date(p.expiryDate) > new Date());
+    const validUntil = new Date(); validUntil.setDate(validUntil.getDate() + (isPremium ? 30 : 7));
+    jobs.push({ id: generateId(), ...data, phone: currentUser.phone, postedBy: currentUser.id, postedDate: new Date().toISOString(), validUntil: validUntil.toISOString(), paused: false, reported: false });
+    localStorage.setItem('bossJobs', JSON.stringify(jobs));
+    showNotification('Job posted successfully!', 'success');
+    showTab('jobs'); loadJobs();
+    return true;
+}
+
+function contactJob(jobId, company, title) {
+    if (!currentUser) { showNotification('Please login to contact', 'error'); showLoginModal(); return; }
+    const jobs = JSON.parse(localStorage.getItem('bossJobs'));
+    const job = jobs.find(j => j.id === jobId);
+    if (job) showNotification(`📞 Contact ${company}: ${job.phone}\nAbout: ${title}`);
+}
+
+// ============ WORKER FUNCTIONS ============
+function loadWorkers() {
+    if (!canViewWorker()) {
+        document.getElementById('workerListings').innerHTML = '<div style="text-align:center;padding:40px">⚠️ You\'ve reached your daily limit. Login or upgrade to premium!</div>';
+        return;
+    }
+    let workers = JSON.parse(localStorage.getItem('bossWorkers'));
+    const container = document.getElementById('workerListings');
+    if (!workers.length) { container.innerHTML = '<div style="text-align:center;padding:40px">No workers available. Be the first to post!</div>'; return; }
+    incrementWorkerView();
+    container.innerHTML = workers.map(worker => `<div class="worker-card"><div class="worker-header"><h3>${escapeHtml(worker.name)}</h3><p>${worker.gender}</p></div><div class="worker-body"><div class="detail-row"><span class="detail-label">📍 Location:</span> ${escapeHtml(worker.location)}</div><div class="detail-row"><span class="detail-label">⏰ Available:</span> ${worker.availableFrom} - ${worker.availableTo}</div>${worker.description ? `<div class="detail-row"><span class="detail-label">📝 Info:</span> ${escapeHtml(worker.description)}</div>` : ''}</div><div class="worker-footer"><small>Active until: ${new Date(worker.validUntil).toLocaleDateString()}</small><button class="contact-btn" onclick="contactWorker('${worker.id}','${escapeHtml(worker.name)}')">📞 Contact</button></div></div>`).join('');
+}
+
+function postWorker(data) {
+    if (!currentUser) { showNotification('Please login first', 'error'); showLoginModal(); return false; }
+    const workers = JSON.parse(localStorage.getItem('bossWorkers'));
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const isPremium = premium.some(p => p.phone === currentUser.phone && new Date(p.expiryDate) > new Date());
+    const validUntil = new Date(); validUntil.setDate(validUntil.getDate() + (isPremium ? 30 : 7));
+    workers.push({ id: generateId(), ...data, phone: currentUser.phone, postedBy: currentUser.id, postedDate: new Date().toISOString(), validUntil: validUntil.toISOString(), paused: false, reported: false });
+    localStorage.setItem('bossWorkers', JSON.stringify(workers));
+    showNotification('Availability posted successfully!', 'success');
+    showTab('workers'); loadWorkers();
+    return true;
+}
+
+function contactWorker(workerId, name) {
+    if (!currentUser) { showNotification('Please login to contact', 'error'); showLoginModal(); return; }
+    const workers = JSON.parse(localStorage.getItem('bossWorkers'));
+    const worker = workers.find(w => w.id === workerId);
+    if (worker) showNotification(`📞 Contact ${name}: ${worker.phone}\nAvailable: ${worker.availableFrom}-${worker.availableTo}`);
+}
+
+// ============ PREMIUM REQUEST FUNCTIONS ============
+function requestPremium() {
+    if (!currentUser) {
+        showNotification('Please login first', 'error');
+        showLoginModal();
+        return;
+    }
+    document.getElementById('premiumRequestModal').style.display = 'flex';
+}
+
+function submitPremiumRequest() {
+    const phone = document.getElementById('premiumRequestPhone').value;
+    const transaction = document.getElementById('premiumRequestTransaction').value;
+    
+    if (!phone) {
+        showNotification('Please enter your phone number', 'error');
+        return;
+    }
+    
+    // Check if already premium
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    if (premium.some(p => p.phone === phone && new Date(p.expiryDate) > new Date())) {
+        showNotification('You are already a premium member!', 'info');
+        closeModal('premiumRequestModal');
+        return;
+    }
+    
+    // Save pending request
+    let pendingRequests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    
+    if (pendingRequests.find(r => r.phone === phone && r.status === 'pending')) {
+        showNotification('You already have a pending request. Admin will process it soon.', 'info');
+        closeModal('premiumRequestModal');
+        return;
+    }
+    
+    const request = {
+        id: generateId(),
+        phone: phone,
+        name: currentUser.name || 'N/A',
+        transaction: transaction || 'N/A',
+        requestedDate: new Date().toISOString(),
+        status: 'pending',
+        userType: currentUser.userType || 'both'
+    };
+    
+    pendingRequests.push(request);
+    localStorage.setItem('bossPremiumRequests', JSON.stringify(pendingRequests));
+    
+    closeModal('premiumRequestModal');
+    document.getElementById('premiumRequestPhone').value = '';
+    document.getElementById('premiumRequestTransaction').value = '';
+    
+    showNotification('✅ Premium request submitted! Admin will activate within 24 hours.', 'success');
+}
+
+// ============ FILTER FUNCTIONS ============
+function filterJobs(category) {
+    currentFilter = category;
+    if (category === 'All') document.getElementById('filterStatusIndicator').style.display = 'none';
+    else { document.getElementById('filterStatusIndicator').style.display = 'flex'; document.getElementById('currentFilterText').textContent = category; }
+    loadJobs();
+}
+function clearJobFilter() { filterJobs('All'); }
+
+// ============ ADMIN FUNCTIONS ============
+function adminLogin() {
+    const password = document.getElementById('adminPasswordInput')?.value || document.getElementById('adminPassword')?.value;
+    if (password === 'Admin@2024Secure!') {
+        adminLoggedIn = true;
         
-        // Make functions global
-        window.filterJobs = filterJobs;
-        window.clearJobFilter = clearJobFilter;
-        window.showTab = showTab;
-        window.showLoginModal = showLoginModal;
-        window.showAdminLoginModal = showAdminLoginModal;
-        window.closeModal = closeModal;
-        window.logout = logout;
-        window.adminLogin = adminLogin;
-        window.exitAdminMode = exitAdminMode;
-        window.activatePremium = activatePremium;
-        window.confirmPremiumActivation = confirmPremiumActivation;
-        window.loginForJobPosting = loginForJobPosting;
-        window.registerForJobPosting = registerForJobPosting;
-        window.loginForWorkerPosting = loginForWorkerPosting;
-        window.registerForWorkerPosting = registerForWorkerPosting;
-        window.contactJob = contactJob;
-        window.contactWorker = contactWorker;
-    </script>
+        // Force show admin panel
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminContent = document.getElementById('adminContent');
+        
+        if (adminLoginForm) adminLoginForm.style.display = 'none';
+        if (adminContent) adminContent.style.display = 'block';
+        
+        // Show admin tab in navigation
+        document.querySelectorAll('.admin-only-tab').forEach(tab => {
+            tab.style.display = 'inline-block';
+        });
+        
+        // Close admin login modal if open
+        if (document.getElementById('adminLoginModal')) {
+            document.getElementById('adminLoginModal').style.display = 'none';
+        }
+        
+        // Switch to admin tab
+        showTab('admin');
+        
+        // Load all admin data
+        loadAdminStats(); 
+        refreshUsersList(); 
+        refreshPremiumList(); 
+        refreshJobsList(); 
+        refreshWorkersList(); 
+        refreshPremiumRequests();
+        
+        showNotification('✅ Admin login successful! Dashboard loaded.', 'success');
+    } else {
+        showNotification('❌ Invalid admin password!', 'error');
+    }
+}
+
+function adminLogout() { 
+    adminLoggedIn = false; 
+    document.getElementById('adminLoginForm').style.display = 'block'; 
+    document.getElementById('adminContent').style.display = 'none'; 
+    document.querySelectorAll('.admin-only-tab').forEach(tab => tab.style.display = 'none'); 
+    showNotification('Admin logged out', 'info'); 
+}
+
+function showAdminSubTab(tabName) {
+    document.querySelectorAll('.admin-sub-content').forEach(tab => tab.style.display = 'none');
+    document.getElementById(`admin${tabName.charAt(0).toUpperCase() + tabName.slice(1)}Tab`).style.display = 'block';
+    document.querySelectorAll('.admin-sub-tab').forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+    if (tabName === 'users') refreshUsersList();
+    if (tabName === 'premium') refreshPremiumList();
+    if (tabName === 'jobs') refreshJobsList();
+    if (tabName === 'workers') refreshWorkersList();
+    if (tabName === 'requests') refreshPremiumRequests();
+    if (tabName === 'reports') refreshReportsList();
+}
+
+function loadAdminStats() {
+    const users = JSON.parse(localStorage.getItem('bossUsers'));
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const jobs = JSON.parse(localStorage.getItem('bossJobs'));
+    const workers = JSON.parse(localStorage.getItem('bossWorkers'));
+    const requests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    const pending = requests.filter(r => r.status === 'pending');
+    document.getElementById('statTotalUsers').textContent = users.length;
+    document.getElementById('statPremiumUsers').textContent = premium.length;
+    document.getElementById('statFreeUsers').textContent = users.length - premium.length;
+    document.getElementById('statTotalJobs').textContent = jobs.length;
+    document.getElementById('statTotalWorkers').textContent = workers.length;
+    document.getElementById('statActiveListings').textContent = jobs.filter(j => !j.paused).length + workers.filter(w => !w.paused).length;
+    document.getElementById('statPendingRequests').textContent = pending.length;
+}
+
+function refreshUsersList() {
+    const users = JSON.parse(localStorage.getItem('bossUsers'));
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const tbody = document.getElementById('usersTableBody');
+    if (!users.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center">No users</td></tr>'; return; }
+    tbody.innerHTML = users.map(user => `<tr><td>${user.phone}</td><td>${user.name}</td><td>${user.userType}</td><td><span class="status-active">Active</span></td><td><span class="${premium.some(p=>p.phone===user.phone)?'premium-badge':'free-badge'}">${premium.some(p=>p.phone===user.phone)?'Premium':'Free'}</span></td><td>${new Date(user.createdAt).toLocaleDateString()}</td><td><button class="action-btn action-premium" onclick="togglePremiumAdmin('${user.phone}')">${premium.some(p=>p.phone===user.phone)?'Remove Premium':'Make Premium'}</button><button class="action-btn action-delete" onclick="deleteUser('${user.phone}')">Delete</button></td></tr>`).join('');
+}
+
+function refreshPremiumList() {
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const users = JSON.parse(localStorage.getItem('bossUsers'));
+    const tbody = document.getElementById('premiumTableBody');
+    if (!premium.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center">No premium users</td></tr>'; return; }
+    tbody.innerHTML = premium.map(p => { const user = users.find(u => u.phone === p.phone); const isActive = new Date(p.expiryDate) > new Date(); return `<tr><td>${p.phone}</td><td>${user?.name || 'N/A'}</td><td>${new Date(p.startDate).toLocaleDateString()}</td><td>${new Date(p.expiryDate).toLocaleDateString()}</td><td><span class="${isActive?'status-active':'status-expired'}">${isActive?'Active':'Expired'}</span></td><td>${p.paymentMethod || 'M-Pesa'}</td><td><button class="action-btn action-premium" onclick="extendPremium('${p.phone}')">Extend</button><button class="action-btn action-delete" onclick="removePremium('${p.phone}')">Remove</button></td></tr>`; }).join('');
+}
+
+function refreshJobsList() {
+    const jobs = JSON.parse(localStorage.getItem('bossJobs'));
+    const tbody = document.getElementById('adminJobsTableBody');
+    if (!jobs.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center">No jobs</td></tr>'; return; }
+    tbody.innerHTML = jobs.map(job => `<tr><td>${job.title}</td><td>${job.company}</td><td>${job.phone}</td><td>${job.category}</td><td><span class="${job.paused?'status-paused':'status-active'}">${job.paused?'Paused':'Active'}</span></td><td>${new Date(job.postedDate).toLocaleDateString()}</td><td><button class="action-btn action-delete" onclick="deleteJob('${job.id}')">Delete</button></td></tr>`).join('');
+}
+
+function refreshWorkersList() {
+    const workers = JSON.parse(localStorage.getItem('bossWorkers'));
+    const tbody = document.getElementById('adminWorkersTableBody');
+    if (!workers.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center">No workers</td></tr>'; return; }
+    tbody.innerHTML = workers.map(worker => `<tr><td>${worker.name}</td><td>${worker.phone}</td><td>${worker.gender}</td><td>${worker.location}</td><td><span class="${worker.paused?'status-paused':'status-active'}">${worker.paused?'Paused':'Active'}</span></td><td>${new Date(worker.postedDate).toLocaleDateString()}</td><td><button class="action-btn action-delete" onclick="deleteWorker('${worker.id}')">Delete</button></td></tr>`).join('');
+}
+
+function refreshPremiumRequests() {
+    const requests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    const tbody = document.getElementById('premiumRequestsBody');
+    if (!requests.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;">No premium requests</td></tr>';
+        return;
+    }
+    tbody.innerHTML = requests.map(req => `
+        <tr>
+            <td>${req.phone}</td>
+            <td>${req.name}</td>
+            <td>${req.transaction}</td>
+            <td>${new Date(req.requestedDate).toLocaleDateString()}</td>
+            <td>
+                <span class="${req.status === 'pending' ? 'request-badge-pending' : req.status === 'approved' ? 'request-badge-approved' : 'request-badge-rejected'}">
+                    ${req.status.charAt(0).toUpperCase() + req.status.slice(1)}
+                </span>
+            </td>
+            <td>
+                ${req.status === 'pending' ? `
+                    <button class="action-btn action-premium" onclick="approvePremium('${req.id}')">✅ Approve</button>
+                    <button class="action-btn action-delete" onclick="rejectPremium('${req.id}')">❌ Reject</button>
+                ` : `
+                    <span style="color:#666;font-size:12px;">${req.status === 'approved' ? '✅ Approved' : '❌ Rejected'}</span>
+                `}
+            </td>
+        </tr>
+    `).join('');
+}
+
+function refreshReportsList() { const tbody = document.getElementById('reportsTableBody'); tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">No reports</td></tr>'; }
+
+function togglePremiumAdmin(phone) {
+    let premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const existing = premium.find(p => p.phone === phone);
+    if (existing) premium = premium.filter(p => p.phone !== phone);
+    else { const expiry = new Date(); expiry.setFullYear(expiry.getFullYear() + 1); premium.push({ phone, startDate: new Date().toISOString(), expiryDate: expiry.toISOString(), paymentMethod: 'admin' }); }
+    localStorage.setItem('bossPremium', JSON.stringify(premium));
+    refreshUsersList(); refreshPremiumList(); loadAdminStats();
+    showNotification(existing ? `Premium removed from ${phone}` : `Premium activated for ${phone}`, 'success');
+}
+
+function approvePremium(requestId) {
+    if (!confirm('Activate premium for this user?')) return;
+    const requests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    const request = requests.find(r => r.id === requestId);
+    if (!request) return;
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const expiry = new Date(); expiry.setFullYear(expiry.getFullYear() + 1);
+    premium.push({ phone: request.phone, startDate: new Date().toISOString(), expiryDate: expiry.toISOString(), paymentMethod: 'M-Pesa', amount: 1, activatedBy: 'admin' });
+    localStorage.setItem('bossPremium', JSON.stringify(premium));
+    request.status = 'approved';
+    request.approvedDate = new Date().toISOString();
+    localStorage.setItem('bossPremiumRequests', JSON.stringify(requests));
+    refreshPremiumRequests(); loadAdminStats(); refreshUsersList(); refreshPremiumList();
+    showNotification(`✅ Premium activated for ${request.phone}`, 'success');
+}
+
+function rejectPremium(requestId) {
+    if (!confirm('Reject this premium request?')) return;
+    const requests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    const request = requests.find(r => r.id === requestId);
+    if (request) { request.status = 'rejected'; request.rejectedDate = new Date().toISOString(); localStorage.setItem('bossPremiumRequests', JSON.stringify(requests)); refreshPremiumRequests(); showNotification(`❌ Rejected premium for ${request.phone}`, 'info'); }
+}
+
+function extendPremium(phone) {
+    let premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const user = premium.find(p => p.phone === phone);
+    if (user) { 
+        const expiry = new Date(user.expiryDate); 
+        expiry.setFullYear(expiry.getFullYear() + 1); 
+        user.expiryDate = expiry.toISOString(); 
+        localStorage.setItem('bossPremium', JSON.stringify(premium)); 
+        refreshPremiumList(); 
+        showNotification(`Extended ${phone} by 1 year`, 'success'); 
+    }
+}
+
+function removePremium(phone) { 
+    let premium = JSON.parse(localStorage.getItem('bossPremium')); 
+    premium = premium.filter(p => p.phone !== phone); 
+    localStorage.setItem('bossPremium', JSON.stringify(premium)); 
+    refreshPremiumList(); 
+    refreshUsersList(); 
+    loadAdminStats(); 
+    showNotification(`Premium removed from ${phone}`, 'success'); 
+}
+
+function deleteUser(phone) {
+    if (!confirm(`Delete user ${phone}? This will also delete their jobs and workers.`)) return;
+    let users = JSON.parse(localStorage.getItem('bossUsers')); 
+    users = users.filter(u => u.phone !== phone); 
+    localStorage.setItem('bossUsers', JSON.stringify(users));
+    let jobs = JSON.parse(localStorage.getItem('bossJobs')); 
+    jobs = jobs.filter(j => j.phone !== phone); 
+    localStorage.setItem('bossJobs', JSON.stringify(jobs));
+    let workers = JSON.parse(localStorage.getItem('bossWorkers')); 
+    workers = workers.filter(w => w.phone !== phone); 
+    localStorage.setItem('bossWorkers', JSON.stringify(workers));
+    let premium = JSON.parse(localStorage.getItem('bossPremium')); 
+    premium = premium.filter(p => p.phone !== phone); 
+    localStorage.setItem('bossPremium', JSON.stringify(premium));
+    refreshUsersList(); 
+    refreshJobsList(); 
+    refreshWorkersList(); 
+    loadAdminStats(); 
+    showNotification(`User ${phone} deleted`, 'success');
+}
+
+function deleteJob(jobId) { 
+    let jobs = JSON.parse(localStorage.getItem('bossJobs')); 
+    jobs = jobs.filter(j => j.id !== jobId); 
+    localStorage.setItem('bossJobs', JSON.stringify(jobs)); 
+    refreshJobsList(); 
+    loadAdminStats(); 
+    showNotification('Job deleted', 'success'); 
+}
+
+function deleteWorker(workerId) { 
+    let workers = JSON.parse(localStorage.getItem('bossWorkers')); 
+    workers = workers.filter(w => w.id !== workerId); 
+    localStorage.setItem('bossWorkers', JSON.stringify(workers)); 
+    refreshWorkersList(); 
+    loadAdminStats(); 
+    showNotification('Worker deleted', 'success'); 
+}
+
+function showAddUserModal() { 
+    document.getElementById('addUserModal').style.display = 'flex'; 
+}
+
+function showManualPremiumModal() { 
+    document.getElementById('manualPremiumModal').style.display = 'flex'; 
+}
+
+function addNewUser() {
+    const phone = document.getElementById('newUserPhone').value;
+    const name = document.getElementById('newUserName').value;
+    const userType = document.getElementById('newUserType').value;
+    const password = document.getElementById('newUserPassword').value;
+    const isPremium = document.getElementById('newUserPremium').value === '1';
+    
+    if (!phone || !name || !password) { 
+        showNotification('Fill all fields', 'error'); 
+        return; 
+    }
+    
+    const users = JSON.parse(localStorage.getItem('bossUsers'));
+    if (users.find(u => u.phone === phone)) { 
+        showNotification('User exists', 'error'); 
+        return; 
+    }
+    
+    users.push({ 
+        id: generateId(), 
+        name, 
+        phone, 
+        userType, 
+        passwordHash: hashPassword(password), 
+        createdAt: new Date().toISOString() 
+    });
+    localStorage.setItem('bossUsers', JSON.stringify(users));
+    
+    if (isPremium) { 
+        const premium = JSON.parse(localStorage.getItem('bossPremium')); 
+        const expiry = new Date(); 
+        expiry.setFullYear(expiry.getFullYear() + 1); 
+        premium.push({ 
+            phone, 
+            startDate: new Date().toISOString(), 
+            expiryDate: expiry.toISOString(), 
+            paymentMethod: 'manual' 
+        }); 
+        localStorage.setItem('bossPremium', JSON.stringify(premium)); 
+    }
+    
+    closeModal('addUserModal'); 
+    refreshUsersList(); 
+    loadAdminStats(); 
+    showNotification('User added!', 'success');
+}
+
+function activateManualPremium() {
+    const phone = document.getElementById('manualPremiumPhone').value;
+    const duration = parseInt(document.getElementById('manualPremiumDuration').value);
+    const paymentMethod = document.getElementById('manualPaymentMethod').value;
+    
+    if (!phone) { 
+        showNotification('Enter phone number', 'error'); 
+        return; 
+    }
+    
+    let premium = JSON.parse(localStorage.getItem('bossPremium'));
+    const expiry = new Date(); 
+    expiry.setFullYear(expiry.getFullYear() + duration);
+    const existing = premium.find(p => p.phone === phone);
+    
+    if (existing) { 
+        existing.expiryDate = expiry.toISOString(); 
+        existing.paymentMethod = paymentMethod; 
+    } else {
+        premium.push({ 
+            phone, 
+            startDate: new Date().toISOString(), 
+            expiryDate: expiry.toISOString(), 
+            paymentMethod 
+        });
+    }
+    
+    localStorage.setItem('bossPremium', JSON.stringify(premium));
+    closeModal('manualPremiumModal'); 
+    refreshPremiumList(); 
+    loadAdminStats(); 
+    showNotification(`Premium activated for ${phone} for ${duration} year(s)`, 'success');
+}
+
+function searchUsers() { 
+    const term = document.getElementById('searchUsers').value.toLowerCase(); 
+    document.querySelectorAll('#usersTableBody tr').forEach(row => { 
+        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none'; 
+    }); 
+}
+
+function searchPremium() { 
+    const term = document.getElementById('searchPremium').value.toLowerCase(); 
+    document.querySelectorAll('#premiumTableBody tr').forEach(row => { 
+        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none'; 
+    }); 
+}
+
+function searchJobs() { 
+    const term = document.getElementById('searchJobs').value.toLowerCase(); 
+    document.querySelectorAll('#adminJobsTableBody tr').forEach(row => { 
+        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none'; 
+    }); 
+}
+
+function searchWorkers() { 
+    const term = document.getElementById('searchWorkers').value.toLowerCase(); 
+    document.querySelectorAll('#adminWorkersTableBody tr').forEach(row => { 
+        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none'; 
+    }); 
+}
+
+// ============ FORM HANDLERS ============
+document.getElementById('postJobForm')?.addEventListener('submit', (e) => { 
+    e.preventDefault(); 
+    postJob({ 
+        company: document.getElementById('companyName').value, 
+        title: document.getElementById('jobTitle').value, 
+        location: document.getElementById('jobLocation').value, 
+        vacancies: document.getElementById('vacancies').value, 
+        pay: document.getElementById('jobPay').value, 
+        gender: document.getElementById('jobGender').value, 
+        category: document.getElementById('jobCategory').value, 
+        description: document.getElementById('jobDescription').value 
+    }); 
+    e.target.reset(); 
+});
+
+document.getElementById('postWorkerForm')?.addEventListener('submit', (e) => { 
+    e.preventDefault(); 
+    postWorker({ 
+        name: document.getElementById('workerName').value, 
+        gender: document.getElementById('workerGender').value, 
+        location: document.getElementById('workerLocation').value, 
+        availableFrom: document.getElementById('availableFrom').value, 
+        availableTo: document.getElementById('availableTo').value, 
+        description: document.getElementById('workerDescription').value 
+    }); 
+    e.target.reset(); 
+});
+
+document.getElementById('loginFormModal')?.addEventListener('submit', (e) => { 
+    e.preventDefault(); 
+    const result = login(
+        document.getElementById('modalLoginPhone').value, 
+        document.getElementById('modalLoginPassword').value
+    ); 
+    if (result.success) { 
+        localStorage.setItem('token', result.user.id); 
+        currentUser = result.user; 
+        updateUI(); 
+        closeModal('loginModal'); 
+        showNotification(`Welcome ${result.user.name}!`); 
+    } else { 
+        showNotification(result.error, 'error'); 
+    } 
+});
+
+document.getElementById('registerFormModal')?.addEventListener('submit', (e) => { 
+    e.preventDefault(); 
+    const result = register(
+        document.getElementById('modalRegName').value, 
+        document.getElementById('modalRegPhone').value, 
+        document.getElementById('modalRegPassword').value, 
+        document.getElementById('modalRegType').value
+    ); 
+    if (result.success) { 
+        localStorage.setItem('token', result.user.id); 
+        currentUser = result.user; 
+        updateUI(); 
+        closeModal('loginModal'); 
+        showNotification(`Welcome ${result.user.name}!`); 
+    } else { 
+        showNotification(result.error, 'error'); 
+    } 
+});
+
+// ============ POSTING FORM HANDLERS ============
+function loginForJobPosting() { 
+    const result = login(
+        document.getElementById('loginJobPhone').value, 
+        document.getElementById('loginJobPassword').value
+    ); 
+    if (result.success) { 
+        localStorage.setItem('token', result.user.id); 
+        currentUser = result.user; 
+        document.getElementById('jobRegistrationPanel').style.display = 'none'; 
+        document.getElementById('postJobForm').style.display = 'block'; 
+        document.getElementById('registeredJobPhoneDisplay').textContent = result.user.phone; 
+        updateUI(); 
+        showNotification('Login successful!'); 
+    } else { 
+        showNotification(result.error, 'error'); 
+    } 
+}
+
+function registerForJobPosting() { 
+    const result = register(
+        document.getElementById('registerJobName').value, 
+        document.getElementById('registerJobPhone').value, 
+        document.getElementById('registerJobPassword').value, 
+        'employer'
+    ); 
+    if (result.success) { 
+        localStorage.setItem('token', result.user.id); 
+        currentUser = result.user; 
+        document.getElementById('jobRegistrationPanel').style.display = 'none'; 
+        document.getElementById('postJobForm').style.display = 'block'; 
+        document.getElementById('registeredJobPhoneDisplay').textContent = result.user.phone; 
+        document.getElementById('companyName').value = result.user.name; 
+        updateUI(); 
+        showNotification('Registration successful!'); 
+    } else { 
+        showNotification(result.error, 'error'); 
+    } 
+}
+
+function loginForWorkerPosting() { 
+    const result = login(
+        document.getElementById('loginWorkerPhone').value, 
+        document.getElementById('loginWorkerPassword').value
+    ); 
+    if (result.success) { 
+        localStorage.setItem('token', result.user.id); 
+        currentUser = result.user; 
+        document.getElementById('workerRegistrationPanel').style.display = 'none'; 
+        document.getElementById('postWorkerForm').style.display = 'block'; 
+        document.getElementById('registeredWorkerPhoneDisplay').textContent = result.user.phone; 
+        updateUI(); 
+        showNotification('Login successful!'); 
+    } else { 
+        showNotification(result.error, 'error'); 
+    } 
+}
+
+function registerForWorkerPosting() { 
+    const result = register(
+        document.getElementById('registerWorkerName').value, 
+        document.getElementById('registerWorkerPhone').value, 
+        document.getElementById('registerWorkerPassword').value, 
+        'worker'
+    ); 
+    if (result.success) { 
+        localStorage.setItem('token', result.user.id); 
+        currentUser = result.user; 
+        document.getElementById('workerRegistrationPanel').style.display = 'none'; 
+        document.getElementById('postWorkerForm').style.display = 'block'; 
+        document.getElementById('registeredWorkerPhoneDisplay').textContent = result.user.phone; 
+        document.getElementById('workerName').value = result.user.name; 
+        updateUI(); 
+        showNotification('Registration successful!'); 
+    } else { 
+        showNotification(result.error, 'error'); 
+    } 
+}
+
+// ============ DIRECT AUTH FUNCTIONS (for modals) ============
+function doLogin() {
+    const phone = document.getElementById('modalLoginPhone').value;
+    const password = document.getElementById('modalLoginPassword').value;
+    const result = login(phone, password);
+    if (result.success) {
+        localStorage.setItem('token', result.user.id);
+        currentUser = result.user;
+        updateUI();
+        closeModal('loginModal');
+        showNotification(`Welcome ${result.user.name}!`);
+        loadJobs();
+    } else {
+        showNotification(result.error, 'error');
+    }
+}
+
+function doRegister() {
+    const name = document.getElementById('modalRegName').value;
+    const phone = document.getElementById('modalRegPhone').value;
+    const password = document.getElementById('modalRegPassword').value;
+    const userType = document.getElementById('modalRegType').value;
+    const result = register(name, phone, password, userType);
+    if (result.success) {
+        localStorage.setItem('token', result.user.id);
+        currentUser = result.user;
+        updateUI();
+        closeModal('loginModal');
+        showNotification(`Welcome ${result.user.name}! Registration successful.`);
+        loadJobs();
+    } else {
+        showNotification(result.error, 'error');
+    }
+}
+
+// ============ ADMIN AUTH (for modal) ============
+function doAdminLogin() {
+    const password = document.getElementById('adminModalPass').value;
+    if (password === 'Admin@2024Secure!') {
+        adminLoggedIn = true;
+        closeModal('adminModal');
+        document.getElementById('adminLoginBox').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        document.querySelectorAll('.admin-only-tab').forEach(t => t.style.display = 'inline-block');
+        loadAdminStats();
+        refreshUsersList();
+        refreshPremiumList();
+        refreshJobsList();
+        refreshWorkersList();
+        refreshPremiumRequests();
+        showNotification('Admin logged in successfully!');
+    } else {
+        showNotification('Wrong admin password!', 'error');
+    }
+}
+
+// ============ PREMIUM ACTIVATION (User) ============
+function activateUserPremium() {
+    const phone = document.getElementById('premiumUserPhone').value;
+    if (!phone) {
+        showNotification('Enter phone number', 'error');
+        return;
+    }
+    
+    // Check if already premium
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    if (premium.some(p => p.phone === phone && new Date(p.expiryDate) > new Date())) {
+        showNotification('Already a premium member!', 'info');
+        closeModal('premiumModal');
+        return;
+    }
+    
+    // Add to pending requests
+    let pendingRequests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    if (pendingRequests.find(r => r.phone === phone && r.status === 'pending')) {
+        showNotification('Request already pending. Admin will process soon.', 'info');
+        closeModal('premiumModal');
+        return;
+    }
+    
+    const request = {
+        id: generateId(),
+        phone: phone,
+        name: currentUser?.name || 'N/A',
+        transaction: 'N/A',
+        requestedDate: new Date().toISOString(),
+        status: 'pending',
+        userType: currentUser?.userType || 'both'
+    };
+    
+    pendingRequests.push(request);
+    localStorage.setItem('bossPremiumRequests', JSON.stringify(pendingRequests));
+    closeModal('premiumModal');
+    showNotification('✅ Premium request submitted! Admin will activate within 24 hours.', 'success');
+}
+
+// ============ PREMIUM (Legacy - Keep for compatibility) ============
+function activatePremium() {
+    if (!currentUser) {
+        showNotification('Please login first', 'error');
+        showLoginModal();
+        return;
+    }
+    document.getElementById('premiumRequestModal').style.display = 'flex';
+}
+
+function confirmPremiumActivation() {
+    const phone = document.getElementById('premiumPhone').value;
+    if (!phone) {
+        showNotification('Enter phone number', 'error');
+        return;
+    }
+    
+    // Check if already premium
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    if (premium.some(p => p.phone === phone && new Date(p.expiryDate) > new Date())) {
+        showNotification('Already a premium member!', 'info');
+        closeModal('premiumActivationModal');
+        return;
+    }
+    
+    // Add to pending requests
+    let pendingRequests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    if (pendingRequests.find(r => r.phone === phone && r.status === 'pending')) {
+        showNotification('Request already pending. Admin will process soon.', 'info');
+        closeModal('premiumActivationModal');
+        return;
+    }
+    
+    const request = {
+        id: generateId(),
+        phone: phone,
+        name: currentUser?.name || 'N/A',
+        transaction: 'N/A',
+        requestedDate: new Date().toISOString(),
+        status: 'pending',
+        userType: currentUser?.userType || 'both'
+    };
+    
+    pendingRequests.push(request);
+    localStorage.setItem('bossPremiumRequests', JSON.stringify(pendingRequests));
+    closeModal('premiumActivationModal');
+    document.getElementById('premiumPhone').value = '';
+    showNotification('✅ Premium request submitted! Admin will activate within 24 hours.', 'success');
+}
+
+// ============ INITIALIZATION ============
+function initializeApp() {
+    // Set up click handler for modals
+    window.onclick = function(e) {
+        if (e.target.classList.contains('modal')) {
+            e.target.style.display = 'none';
+        }
+    };
+    
+    // Check if user is logged in
+    if (localStorage.getItem('token')) {
+        const users = JSON.parse(localStorage.getItem('bossUsers'));
+        currentUser = users.find(u => u.id === localStorage.getItem('token')) || null;
+    }
+    
+    // Check if admin was logged in (session persists)
+    if (localStorage.getItem('bossAdminLoggedIn') === 'true') {
+        adminLoggedIn = true;
+        document.querySelectorAll('.admin-only-tab').forEach(tab => {
+            tab.style.display = 'inline-block';
+        });
+        document.getElementById('adminLoginForm').style.display = 'none';
+        document.getElementById('adminContent').style.display = 'block';
+        loadAdminStats();
+        refreshUsersList();
+        refreshPremiumList();
+        refreshJobsList();
+        refreshWorkersList();
+        refreshPremiumRequests();
+    }
+    
+    // Update UI and load data
+    updateUI();
+    loadJobs();
+    loadWorkers();
+}
+
+// ============ WINDOW LOAD EVENT ============
+window.addEventListener('DOMContentLoaded', initializeApp);
+
+// ============ EXPOSE FUNCTIONS TO GLOBAL SCOPE ============
+// Auth functions
+window.doLogin = doLogin;
+window.doRegister = doRegister;
+window.doAdminLogin = doAdminLogin;
+window.logout = logout;
+
+// Tab functions
+window.showTab = showTab;
+window.showLoginModal = showLoginModal;
+window.showAdminLoginModal = showAdminLoginModal;
+window.closeModal = closeModal;
+
+// Filter functions
+window.filterJobs = filterJobs;
+window.clearJobFilter = clearJobFilter;
+
+// Admin functions
+window.adminLogin = adminLogin;
+window.adminLogout = adminLogout;
+window.showAdminSubTab = showAdminSubTab;
+window.refreshUsersList = refreshUsersList;
+window.refreshPremiumList = refreshPremiumList;
+window.refreshJobsList = refreshJobsList;
+window.refreshWorkersList = refreshWorkersList;
+window.refreshPremiumRequests = refreshPremiumRequests;
+window.refreshReportsList = refreshReportsList;
+window.togglePremiumAdmin = togglePremiumAdmin;
+window.approvePremium = approvePremium;
+window.rejectPremium = rejectPremium;
+window.extendPremium = extendPremium;
+window.removePremium = removePremium;
+window.deleteUser = deleteUser;
+window.deleteJob = deleteJob;
+window.deleteWorker = deleteWorker;
+window.showAddUserModal = showAddUserModal;
+window.showManualPremiumModal = showManualPremiumModal;
+window.addNewUser = addNewUser;
+window.activateManualPremium = activateManualPremium;
+window.searchUsers = searchUsers;
+window.searchPremium = searchPremium;
+window.searchJobs = searchJobs;
+window.searchWorkers = searchWorkers;
+
+// Premium functions
+window.requestPremium = requestPremium;
+window.submitPremiumRequest = submitPremiumRequest;
+window.activatePremium = activatePremium;
+window.confirmPremiumActivation = confirmPremiumActivation;
+window.activateUserPremium = activateUserPremium;
+
+// Job/Worker functions
+window.postJob = postJob;
+window.postWorker = postWorker;
+window.contactJob = contactJob;
+window.contactWorker = contactWorker;
+
+// Posting form functions
+window.loginForJobPosting = loginForJobPosting;
+window.registerForJobPosting = registerForJobPosting;
+window.loginForWorkerPosting = loginForWorkerPosting;
+window.registerForWorkerPosting = registerForWorkerPosting;
+
+// Password toggle
+window.togglePassword = togglePassword;
+
+// Legal functions
+window.showPrivacyPolicy = showPrivacyPolicy;
+window.showTermsOfService = showTermsOfService;
+
+// ============ ADDITIONAL UTILITY FUNCTIONS ============
+function getCurrentUser() {
+    return currentUser;
+}
+
+function isUserLoggedIn() {
+    return currentUser !== null;
+}
+
+function isUserPremium() {
+    if (!currentUser) return false;
+    const premium = JSON.parse(localStorage.getItem('bossPremium'));
+    return premium.some(p => p.phone === currentUser.phone && new Date(p.expiryDate) > new Date());
+}
+
+function getPendingRequestsCount() {
+    const requests = JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]');
+    return requests.filter(r => r.status === 'pending').length;
+}
+
+// ============ AUTO-REFRESH ADMIN STATS (every 30 seconds) ============
+setInterval(function() {
+    if (adminLoggedIn) {
+        loadAdminStats();
+        refreshUsersList();
+        refreshPremiumList();
+        refreshJobsList();
+        refreshWorkersList();
+        refreshPremiumRequests();
+    }
+}, 30000);
+
+// ============ KEYBOARD SHORTCUTS ============
+document.addEventListener('keydown', function(e) {
+    // Escape key closes modals
+    if (e.key === 'Escape') {
+        document.querySelectorAll('.modal').forEach(modal => {
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            }
+        });
+    }
+    
+    // Ctrl+Shift+A opens admin login
+    if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+        e.preventDefault();
+        showAdminLoginModal();
+    }
+    
+    // Ctrl+Shift+L opens login modal
+    if (e.ctrlKey && e.shiftKey && e.key === 'L') {
+        e.preventDefault();
+        showLoginModal();
+    }
+});
+
+// ============ CONSOLE HELPER (for debugging) ============
+console.log('%c🚀 BOSS & WATU WA MKONO Platform loaded successfully!', 'font-size:16px;font-weight:bold;color:#3498db;');
+console.log('%c📊 Admin login: Admin@2024Secure!', 'font-size:12px;color:#8e44ad;');
+console.log('%c🔧 Debug commands available: getCurrentUser(), isUserLoggedIn(), isUserPremium()', 'font-size:12px;color:#666;');
+
+// ============ SERVICE WORKER & PWA SUPPORT (Optional) ============
+// This enables offline support and app-like experience on mobile
+// Uncomment if you want PWA features
+
+/*
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(registration) {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        }, function(err) {
+            console.log('ServiceWorker registration failed: ', err);
+        });
+    });
+}
+*/
+
+// ============ PERFORMANCE OPTIMIZATION ============
+// Debounce search functions to prevent excessive DOM manipulation
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Optimized search with debounce
+const debouncedSearchUsers = debounce(searchUsers, 300);
+const debouncedSearchPremium = debounce(searchPremium, 300);
+const debouncedSearchJobs = debounce(searchJobs, 300);
+const debouncedSearchWorkers = debounce(searchWorkers, 300);
+
+// Override search functions with debounced versions if needed
+// (Currently using direct search, but can enable debounce for better performance)
+
+// ============ DATA EXPORT/IMPORT (Admin feature) ============
+function exportAllData() {
+    if (!adminLoggedIn) {
+        showNotification('Admin access required', 'error');
+        return;
+    }
+    
+    const data = {
+        users: JSON.parse(localStorage.getItem('bossUsers')),
+        jobs: JSON.parse(localStorage.getItem('bossJobs')),
+        workers: JSON.parse(localStorage.getItem('bossWorkers')),
+        premium: JSON.parse(localStorage.getItem('bossPremium')),
+        premiumRequests: JSON.parse(localStorage.getItem('bossPremiumRequests') || '[]'),
+        reports: JSON.parse(localStorage.getItem('bossReports') || '[]'),
+        exportedAt: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `boss_platform_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    showNotification('Data exported successfully!', 'success');
+}
+
+function importAllData(file) {
+    if (!adminLoggedIn) {
+        showNotification('Admin access required', 'error');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            
+            if (!confirm('This will OVERWRITE all current data. Are you sure?')) return;
+            
+            if (data.users) localStorage.setItem('bossUsers', JSON.stringify(data.users));
+            if (data.jobs) localStorage.setItem('bossJobs', JSON.stringify(data.jobs));
+            if (data.workers) localStorage.setItem('bossWorkers', JSON.stringify(data.workers));
+            if (data.premium) localStorage.setItem('bossPremium', JSON.stringify(data.premium));
+            if (data.premiumRequests) localStorage.setItem('bossPremiumRequests', JSON.stringify(data.premiumRequests));
+            if (data.reports) localStorage.setItem('bossReports', JSON.stringify(data.reports));
+            
+            // Refresh all views
+            loadAdminStats();
+            refreshUsersList();
+            refreshPremiumList();
+            refreshJobsList();
+            refreshWorkersList();
+            refreshPremiumRequests();
+            loadJobs();
+            loadWorkers();
+            
+            showNotification('Data imported successfully!', 'success');
+        } catch (error) {
+            showNotification('Invalid file format', 'error');
+        }
+    };
+    reader.readAsText(file);
+}
+
+// Add import/export buttons to admin panel (can be called from console or UI)
+// To add UI buttons, uncomment and add to admin section:
+/*
+document.getElementById('adminContent').insertAdjacentHTML('beforeend', `
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+        <button class="btn btn-admin" onclick="exportAllData()"><i class="fas fa-download"></i> Export Data</button>
+        <button class="btn btn-admin" onclick="document.getElementById('importFile').click()"><i class="fas fa-upload"></i> Import Data</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAllData(this.files[0])">
+    </div>
+`);
+*/
+
+// ============ SYSTEM INFO ============
+function getSystemInfo() {
+    return {
+        platform: 'BOSS & WATU WA MKONO',
+        version: '2.0.0',
+        buildDate: '2026-08-09',
+        users: JSON.parse(localStorage.getItem('bossUsers') || '[]').length,
+        jobs: JSON.parse(localStorage.getItem('bossJobs') || '[]').length,
+        workers: JSON.parse(localStorage.getItem('bossWorkers') || '[]').length,
+        premiumUsers: JSON.parse(localStorage.getItem('bossPremium') || '[]').length,
+        pendingRequests: getPendingRequestsCount(),
+        localStorageSize: new Blob([JSON.stringify(localStorage)]).size + ' bytes'
+    };
+}
+
+// ============ DISPLAY SYSTEM INFO (Ctrl+Shift+I) ============
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+        e.preventDefault();
+        const info = getSystemInfo();
+        console.log('%c📊 System Information', 'font-size:16px;font-weight:bold;');
+        console.table(info);
+        showNotification('System info logged to console (Ctrl+Shift+I)', 'info');
+    }
+});
+
+// ============ LOGO ANIMATION (Optional) ============
+// Add a subtle animation to the logo on load
+document.addEventListener('DOMContentLoaded', function() {
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.style.transition = 'transform 0.5s ease';
+        setTimeout(() => {
+            logo.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                logo.style.transform = 'scale(1)';
+            }, 300);
+        }, 300);
+    }
+});
+
+console.log('%c✅ All systems ready!', 'font-size:14px;font-weight:bold;color:#27ae60;');
+console.log('%c📱 BOSS & WATU WA MKONO v2.0.0', 'font-size:12px;color:#2c3e50;');
+console.log('%c🔐 Admin: Admin@2024Secure!', 'font-size:12px;color:#8e44ad;');
+console.log('%c💡 Tips: Ctrl+Shift+A = Admin Login | Ctrl+Shift+L = Login | Esc = Close Modal', 'font-size:12px;color:#666;');
+
+// ============ END OF FILE ============
+</script>
 </body>
 </html>
