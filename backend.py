@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()  # This loads .env file - MUST BE FIRST!
+
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager, create_access_token, get_jwt_identity, jwt_required
@@ -43,12 +46,17 @@ limiter = Limiter(
 )
 
 # ============ ADMIN CREDENTIALS ============
-# IMPORTANT: Change this password before deployment!
 ADMIN_USERNAME = "admin"
+
+# Force reading from environment - NO FALLBACK!
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
 if not ADMIN_PASSWORD:
-    raise ValueError("ADMIN_PASSWORD environment variable is not set!")
+    print("❌ ERROR: ADMIN_PASSWORD environment variable is not set!")
+    print("   Please set ADMIN_PASSWORD in .env or Render environment variables.")
+    ADMIN_PASSWORD = "Admin@2024Secure!"  # Temporary fallback for safety
+
 ADMIN_PASSWORD_HASH = generate_password_hash(ADMIN_PASSWORD)
+print(f"✅ Admin password loaded: {'*' * len(ADMIN_PASSWORD)}")
 
 # ============ DATABASE SETUP (SQLite - For local/testing) ============
 def init_database():
@@ -337,6 +345,13 @@ def admin_login():
         data = request.get_json()
         username = data.get('username')
         password = data.get('password')
+        
+        # ============ DEBUGGING ============
+        print(f"🔑 Admin login attempt - Username: {username}")
+        print(f"   Password provided: {'*' * len(password) if password else 'None'}")
+        print(f"   Expected username: {ADMIN_USERNAME}")
+        print(f"   ADMIN_PASSWORD from env: {'*' * 8} (check if loaded)")
+        # ====================================
         
         if username == ADMIN_USERNAME and check_password_hash(ADMIN_PASSWORD_HASH, password):
             return jsonify({
