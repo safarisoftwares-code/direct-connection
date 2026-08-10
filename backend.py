@@ -53,10 +53,10 @@ ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
 if not ADMIN_PASSWORD:
     print("❌ ERROR: ADMIN_PASSWORD environment variable is not set!")
     print("   Please set ADMIN_PASSWORD in .env or Render environment variables.")
-    ADMIN_PASSWORD = "Admin@2024Secure!"  # Temporary fallback for safety
+    exit(1)
 
 ADMIN_PASSWORD_HASH = generate_password_hash(ADMIN_PASSWORD)
-print(f"✅ Admin password loaded: {'*' * len(ADMIN_PASSWORD)}")
+print(f"✅ Admin password loaded from environment")
 
 # ============ DATABASE SETUP (SQLite - For local/testing) ============
 def init_database():
